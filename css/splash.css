@@ -1,0 +1,76 @@
+/* Opening splash: SUN/HAORAN → PORTFOLIO dots, ~1.5s. Skip hint visible.
+   Settled hero / deck chrome lives in styles.css. */
+
+html.is-splash,
+html.is-splash body {
+  overflow: hidden;
+}
+
+html.is-splash body {
+  /* Keep the layout from shifting when the scrollbar is hidden during the splash. */
+  padding-right: calc(env(safe-area-inset-right, 0px) + var(--splash-scrollbar, 0px));
+}
+
+.splash {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html.is-splash .splash {
+  display: flex;
+}
+
+.splash.is-exiting {
+  pointer-events: none;
+  /* Opacity is driven in JS so the cover cascade can start underneath. */
+}
+
+.splash-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.splash-skip-hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px) + 0.85rem);
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  padding: 0 1rem;
+  max-width: min(92vw, 28rem);
+  text-align: center;
+  font-family: var(--sans, "Noto Sans CJK SC", "PingFang SC", sans-serif);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.splash.is-exiting .splash-skip-hint {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+html.is-splash-reduced .splash-skip-hint {
+  opacity: 0.5;
+}

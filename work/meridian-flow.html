@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "dark" && t !== "light") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var k = "sunhaoran-curtain";
+        var raw = sessionStorage.getItem(k);
+        if (!raw) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type === "back_forward") {
+          sessionStorage.removeItem(k);
+          return;
+        }
+        sessionStorage.removeItem(k);
+        window.__SUN_CURTAIN__ = JSON.parse(raw);
+        if (window.__SUN_CURTAIN__ && window.__SUN_CURTAIN__.swatch) {
+          document.documentElement.style.setProperty("--curtain-bg", window.__SUN_CURTAIN__.swatch);
+        }
+        document.documentElement.classList.add("has-curtain-pending");
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meridian Flow 生脉</title>
+  <meta name="description" content="Meridian Flow（生脉）：基于经络理论的柔性运动外骨骼产品设计。">
+  <link rel="stylesheet" href="../css/styles.css?v=caserestore1">
+  <link rel="icon" href="../favicon.ico?v=avatar1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=avatar1">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png?v=avatar1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="孙浩燃 SUN Haoran">
+  <meta property="og:title" content="Meridian Flow 生脉 · 孙浩燃 SUN Haoran">
+  <meta property="og:description" content="Meridian Flow（生脉）：基于经络理论的柔性运动外骨骼产品设计。">
+  <meta property="og:url" content="https://itsRonnn.github.io/work/meridian-flow.html">
+  <meta property="og:image" content="https://itsRonnn.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="孙浩燃的黑白线条头像">
+  <meta name="twitter:card" content="summary">
+  <meta itemprop="image" content="https://itsRonnn.github.io/og-image.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html"><span class="lang-zh">孙浩燃<small>SUN Haoran</small></span><span class="lang-en">SUN Haoran</span></a>
+    <nav class="nav-row" aria-label="Primary">
+      <a href="../index.html#work" aria-current="page"><span class="lang-zh">作品</span><span class="lang-en">Work</span></a>
+      <a href="../about.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a>
+      <a href="../archive.html"><span class="lang-zh">更多</span><span class="lang-en">More</span></a>
+      <a href="../contact.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="切换为深色主题"></button>
+      <button type="button" class="lang-toggle" data-lang-toggle aria-pressed="false">EN</button>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="case-hero">
+  <header class="case-title">
+    <h1>Meridian Flow</h1>
+    <p class="case-sub"><span class="lang-zh">生脉 · 基于经络理论的柔性运动外骨骼产品设计</span><span class="lang-en">生脉 · Based on the Theory of Meridians and Collaterals</span></p>
+  </header>
+<section class="folio-band wrap-wide" data-folio="{&quot;pages&quot;: [{&quot;src&quot;: &quot;../images/pages/p06.webp&quot;, &quot;alt&quot;: &quot;Meridian Flow · Cover (portfolio p.6)&quot;, &quot;label_zh&quot;: &quot;封面&quot;, &quot;label_en&quot;: &quot;Cover&quot;, &quot;section&quot;: &quot;cover&quot;, &quot;page&quot;: 6}, {&quot;src&quot;: &quot;../images/pages/p07.webp&quot;, &quot;alt&quot;: &quot;Meridian Flow · Background (portfolio p.7)&quot;, &quot;label_zh&quot;: &quot;背景&quot;, &quot;label_en&quot;: &quot;Background&quot;, &quot;section&quot;: &quot;background&quot;, &quot;page&quot;: 7}, {&quot;src&quot;: &quot;../images/pages/p08.webp&quot;, &quot;alt&quot;: &quot;Meridian Flow · Ideation (portfolio p.8)&quot;, &quot;label_zh&quot;: &quot;构思&quot;, &quot;label_en&quot;: &quot;Ideation&quot;, &quot;section&quot;: &quot;ideation&quot;, &quot;page&quot;: 8}, {&quot;src&quot;: &quot;../images/pages/p09.webp&quot;, &quot;alt&quot;: &quot;Meridian Flow · In-Depth Research (portfolio p.9)&quot;, &quot;label_zh&quot;: &quot;深度调研&quot;, &quot;label_en&quot;: &quot;In-Depth Research&quot;, &quot;section&quot;: &quot;research&quot;, &quot;page&quot;: 9}, {&quot;src&quot;: &quot;../images/pages/p10.webp&quot;, &quot;alt&quot;: &quot;Meridian Flow · Sketch Evolution (portfolio p.10)&quot;, &quot;label_zh&quot;: &quot;草图演进&quot;, &quot;label_en&quot;: &quot;Sketch Evolution&quot;, &quot;section&quot;: &quot;sketch&quot;, &quot;page&quot;: 10}, {&quot;src&quot;: &quot;../images/pages/p11.webp&quot;, &quot;alt&quot;: &quot;Meridian Flow · Design Evolution (portfolio p.11)&quot;, &quot;label_zh&quot;: &quot;设计演进&quot;, &quot;label_en&quot;: &quot;Design Evolution&quot;, &quot;section&quot;: &quot;evolution&quot;, &quot;page&quot;: 11}, {&quot;src&quot;: &quot;../images/pages/p12.webp&quot;, &quot;alt&quot;: &quot;Meridian Flow · Prototype Making (portfolio p.12)&quot;, &quot;label_zh&quot;: &quot;原型制作&quot;, &quot;label_en&quot;: &quot;Prototype Making&quot;, &quot;section&quot;: &quot;prototype&quot;, &quot;page&quot;: 12}, {&quot;src&quot;: &quot;../images/pages/p13.webp&quot;, &quot;alt&quot;: &quot;Meridian Flow · Final Design (portfolio p.13)&quot;, &quot;label_zh&quot;: &quot;最终设计&quot;, &quot;label_en&quot;: &quot;Final Design&quot;, &quot;section&quot;: &quot;final&quot;, &quot;page&quot;: 13}]}" tabindex="0">
+  <div class="folio-stage-wrap">
+  <a class="folio-project-nav folio-project-nav--prev" href="win.html" aria-label="Previous project: WIN"><svg class="folio-project-nav__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M30.5 8.5 L15.5 24 L30.5 39.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="folio-stage" data-tilt>
+    <div class="folio-3d">
+      <div class="folio-mat back" aria-hidden="true"></div>
+      <div class="folio-mat mid" aria-hidden="true"></div>
+      <div class="folio-frame">
+        <img class="folio-page" src="../images/pages/p06.webp" alt="Meridian Flow · Cover (portfolio p.6)" width="2000" height="708">
+      </div>
+    </div>
+  </div>
+  <a class="folio-project-nav folio-project-nav--next" href="the-echo.html" aria-label="Next project: The Echo"><svg class="folio-project-nav__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M17.5 8.5 L32.5 24 L17.5 39.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+
+
+
+  <div class="folio-controls">
+    <button type="button" data-folio-prev><span class="lang-zh">上一页</span><span class="lang-en">Prev</span></button>
+    <span class="folio-count" data-folio-count>1 / 8</span>
+    <button type="button" data-folio-next><span class="lang-zh">下一页</span><span class="lang-en">Next</span></button>
+  </div>
+  <p class="folio-label" data-folio-label><span class="lang-zh">封面</span><span class="lang-en">Cover</span></p>
+  <nav class="folio-sections" aria-label="Portfolio sections">
+    <button type="button" data-folio-jump="0" class="is-on"><span class="lang-zh">封面</span><span class="lang-en">Cover</span></button><button type="button" data-folio-jump="1"><span class="lang-zh">背景</span><span class="lang-en">Background</span></button><button type="button" data-folio-jump="2"><span class="lang-zh">构思</span><span class="lang-en">Ideation</span></button><button type="button" data-folio-jump="3"><span class="lang-zh">深度调研</span><span class="lang-en">In-Depth Research</span></button><button type="button" data-folio-jump="4"><span class="lang-zh">草图演进</span><span class="lang-en">Sketch Evolution</span></button><button type="button" data-folio-jump="5"><span class="lang-zh">设计演进</span><span class="lang-en">Design Evolution</span></button><button type="button" data-folio-jump="6"><span class="lang-zh">原型制作</span><span class="lang-en">Prototype Making</span></button><button type="button" data-folio-jump="7"><span class="lang-zh">最终设计</span><span class="lang-en">Final Design</span></button>
+  </nav>
+</section>
+</article>
+
+<div class="case-layout">
+<section class="case-intro">
+    <div class="case-about">
+      <p class="project-tags">
+        <span class="project-tag"><span class="lang-zh">可穿戴产品设计</span><span class="lang-en">Wearable Product Design</span></span>
+      </p>
+      <p class="case-label"><span class="lang-zh">概述</span><span class="lang-en">About</span></p>
+      <div class="case-about-body">
+        <p class="lang-zh">运动后的恢复产品要么不便携，要么不好看。生脉把中医经络与柔性气囊结合，做成一套可以穿出门、在回家路上就开始按摩的运动恢复服装。</p>
+        <p class="lang-en">Post-exercise recovery products are either not portable or not good-looking. Meridian Flow combines meridian theory with soft airbags into a recovery garment you can wear outside and start massaging on the way home.</p>
+      </div>
+    </div>
+    <dl class="case-meta">
+      <div class="case-meta-item">
+        <dt><span class="lang-zh">类型</span><span class="lang-en">Type</span></dt>
+        <dd><span class="lang-zh">可穿戴产品设计</span><span class="lang-en">Wearable Product Design</span></dd>
+      </div>
+    </dl>
+  </section>
+<div class="case-main">
+<section class="case-spreads" aria-label="Project pages">
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p06.webp" alt="Meridian Flow · Cover (portfolio p.6)" width="2000" height="708" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p07.webp" alt="Meridian Flow · Background (portfolio p.7)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p08.webp" alt="Meridian Flow · Ideation (portfolio p.8)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p09.webp" alt="Meridian Flow · In-Depth Research (portfolio p.9)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p10.webp" alt="Meridian Flow · Sketch Evolution (portfolio p.10)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p11.webp" alt="Meridian Flow · Design Evolution (portfolio p.11)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p12.webp" alt="Meridian Flow · Prototype Making (portfolio p.12)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p13.webp" alt="Meridian Flow · Final Design (portfolio p.13)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+</section>
+<section class="case-body">
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">问题与约束</span><span class="lang-en">Problem and constraints</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">随着老龄化与健康意识上升，参与体育锻炼的人数持续增加，《全民健身计划（2016–2020 年）》提出 2020 年经常参加体育锻炼的人数达到 4.35 亿；超过 85% 的经常锻炼者会因过量运动出现延迟性肌肉酸痛（DOMS）等运动损伤。市场缺少便携、有效且外观可被接受的恢复方案。刚性外骨骼太笨重，因此我转向柔性方案，并与经络理论结合。目标用户是追求智能、有风格的恢复方案的 Z 世代健身爱好者：装置要轻，能融入通勤或居家，不要看起来像治疗仪器。</p>
+<p class="lang-en">As aging and health awareness rise, more people keep exercising. The National Fitness Plan (2016–2020) set a goal of 435 million people exercising regularly by 2020; over 85% of regular exercisers experience sports injuries such as delayed-onset muscle soreness (DOMS) from overtraining. The market lacks portable, effective recovery options with an acceptable look. Rigid exoskeletons are too bulky, so I turned to soft solutions combined with meridian theory. The target users are Gen Z fitness enthusiasts who want smart, stylish recovery: the device should be light, fit commuting or home use, and not look like a medical instrument.</p>
+  </div>
+</div>
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">关键取舍</span><span class="lang-en">Key decisions</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">把「专业按摩」改写成可随身携带的现代可穿戴，用气囊模拟按、揉、推等手法，针对运动后酸痛缓解。</p>
+<p class="lang-en">I reinterpreted “professional massage” as a modern wearable you can carry with you, using airbags to simulate pressing, kneading, and pushing for post-exercise soreness relief.</p>
+    <p class="lang-zh">传统经络图抽象、线性强，和现代服装语言不合。我把穴位与肌肉解剖对应，对照西方肌肉图与中医经络，再转写成兼顾科技感与传统纹样的流线图形，并与传统云纹结合。</p>
+<p class="lang-en">Traditional meridian diagrams are abstract and highly linear, at odds with modern garment language. I mapped acupuncture points to muscle anatomy, cross-referenced Western muscle maps with TCM meridians, and translated them into streamlined graphics that balance a tech feel with traditional motifs, including classic cloud patterns.</p>
+    <p class="lang-zh">使用流程拿掉传统健身里额外耗时的放松环节：力量与有氧训练后开启 Meridian Flow 气囊按摩，回家途中通过外套与瑜伽服的联动或手动控制开始放松，回到住所后继续使用。</p>
+<p class="lang-en">The user flow drops the extra time-consuming cool-down of traditional fitness: after strength and cardio training, turn on Meridian Flow airbag massage; start relaxing on the way home through linked or manual control of the jacket and yoga wear; and continue after arriving home.</p>
+  </div>
+</div>
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">结果与边界</span><span class="lang-en">Outcomes and bounds</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">最后做出了模型和实物样衣并展出。恢复不再是训练后额外挤出的一段时间，而是回家路上已经在发生的事。气囊的穿戴测试还不够充分，恢复效果的量化验证是下一步。</p>
+<p class="lang-en">In the end I made the model and a physical sample garment and exhibited them. Recovery is no longer an extra block of time squeezed in after training—it is already happening on the way home. Airbag wear testing is still not thorough enough; quantifying recovery effects is the next step.</p>
+  </div>
+</div>
+</section>
+</div>
+<aside class="case-thumbs" data-case-thumbs aria-label="Project thumbnails"></aside>
+</div>
+
+<nav class="case-next">
+  <p class="case-next-label"><span class="lang-zh">下一个项目</span><span class="lang-en">Next project</span></p>
+  <a class="case-next-link" href="the-echo.html" style="--next-swatch: #c4a265">The Echo</a>
+</nav>
+</main>
+<footer class="site-footer site-footer-bar">
+  <div class="wrap footer-bar-inner">
+    <p class="footer-copy">sunhaoran © 2026</p>
+    <button type="button" class="footer-topbtn" data-back-to-top>
+      <span class="lang-zh">回到顶部 ↑</span>
+      <span class="lang-en">Back to top ↑</span>
+    </button>
+  </div>
+</footer>
+<script src="../js/main.js?v=theme10"></script>
+<script src="../js/page-transition.js?v=curtain2"></script>
+</body>
+</html>

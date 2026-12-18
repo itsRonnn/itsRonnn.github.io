@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "dark" && t !== "light") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var k = "sunhaoran-curtain";
+        var raw = sessionStorage.getItem(k);
+        if (!raw) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type === "back_forward") {
+          sessionStorage.removeItem(k);
+          return;
+        }
+        sessionStorage.removeItem(k);
+        window.__SUN_CURTAIN__ = JSON.parse(raw);
+        if (window.__SUN_CURTAIN__ && window.__SUN_CURTAIN__.swatch) {
+          document.documentElement.style.setProperty("--curtain-bg", window.__SUN_CURTAIN__.swatch);
+        }
+        document.documentElement.classList.add("has-curtain-pending");
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JING&amp;WEI</title>
+  <meta name="description" content="JING&amp;WEI：把泾河与渭河的生态指标转成动态视觉。">
+  <link rel="stylesheet" href="../css/styles.css?v=caserestore1">
+  <link rel="icon" href="../favicon.ico?v=avatar1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=avatar1">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png?v=avatar1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="孙浩燃 SUN Haoran">
+  <meta property="og:title" content="JING&amp;WEI · 孙浩燃 SUN Haoran">
+  <meta property="og:description" content="JING&amp;WEI：把泾河与渭河的生态指标转成动态视觉。">
+  <meta property="og:url" content="https://itsRonnn.github.io/work/jingwei.html">
+  <meta property="og:image" content="https://itsRonnn.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="孙浩燃的黑白线条头像">
+  <meta name="twitter:card" content="summary">
+  <meta itemprop="image" content="https://itsRonnn.github.io/og-image.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html"><span class="lang-zh">孙浩燃<small>SUN Haoran</small></span><span class="lang-en">SUN Haoran</span></a>
+    <nav class="nav-row" aria-label="Primary">
+      <a href="../index.html#work" aria-current="page"><span class="lang-zh">作品</span><span class="lang-en">Work</span></a>
+      <a href="../about.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a>
+      <a href="../archive.html"><span class="lang-zh">更多</span><span class="lang-en">More</span></a>
+      <a href="../contact.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="切换为深色主题"></button>
+      <button type="button" class="lang-toggle" data-lang-toggle aria-pressed="false">EN</button>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="case-hero">
+  <header class="case-title">
+    <h1>JING&amp;WEI</h1>
+    <p class="case-sub"><span class="lang-zh">数据可视化</span><span class="lang-en">Data art</span></p>
+  </header>
+<section class="folio-band wrap-wide" data-folio="{&quot;pages&quot;: [{&quot;src&quot;: &quot;../images/pages/p27.webp&quot;, &quot;alt&quot;: &quot;JING&amp;WEI · Cover (portfolio p.27)&quot;, &quot;label_zh&quot;: &quot;封面&quot;, &quot;label_en&quot;: &quot;Cover&quot;, &quot;section&quot;: &quot;cover&quot;, &quot;page&quot;: 27}, {&quot;src&quot;: &quot;../images/pages/p28.webp&quot;, &quot;alt&quot;: &quot;JING&amp;WEI · Data Translation (portfolio p.28)&quot;, &quot;label_zh&quot;: &quot;数据转译&quot;, &quot;label_en&quot;: &quot;Data Translation&quot;, &quot;section&quot;: &quot;data&quot;, &quot;page&quot;: 28}, {&quot;src&quot;: &quot;../images/pages/p29.webp&quot;, &quot;alt&quot;: &quot;JING&amp;WEI · Artistic Implementation (portfolio p.29)&quot;, &quot;label_zh&quot;: &quot;艺术实现&quot;, &quot;label_en&quot;: &quot;Artistic Implementation&quot;, &quot;section&quot;: &quot;artistic&quot;, &quot;page&quot;: 29}, {&quot;src&quot;: &quot;../images/pages/p30.webp&quot;, &quot;alt&quot;: &quot;JING&amp;WEI · Final outcome (portfolio p.30)&quot;, &quot;label_zh&quot;: &quot;最终成果&quot;, &quot;label_en&quot;: &quot;Final outcome&quot;, &quot;section&quot;: &quot;final&quot;, &quot;page&quot;: 30}, {&quot;src&quot;: &quot;../images/pages/p31.webp&quot;, &quot;alt&quot;: &quot;JING&amp;WEI · Final outcome (portfolio p.31)&quot;, &quot;label_zh&quot;: &quot;最终成果&quot;, &quot;label_en&quot;: &quot;Final outcome&quot;, &quot;section&quot;: &quot;final&quot;, &quot;page&quot;: 31}]}" tabindex="0">
+  <div class="folio-stage-wrap">
+  <a class="folio-project-nav folio-project-nav--prev" href="ecosculpt-bot.html" aria-label="Previous project: EcoSculpt Bot"><svg class="folio-project-nav__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M30.5 8.5 L15.5 24 L30.5 39.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="folio-stage" data-tilt>
+    <div class="folio-3d">
+      <div class="folio-mat back" aria-hidden="true"></div>
+      <div class="folio-mat mid" aria-hidden="true"></div>
+      <div class="folio-frame">
+        <img class="folio-page" src="../images/pages/p27.webp" alt="JING&amp;WEI · Cover (portfolio p.27)" width="2000" height="708">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  <div class="folio-controls">
+    <button type="button" data-folio-prev><span class="lang-zh">上一页</span><span class="lang-en">Prev</span></button>
+    <span class="folio-count" data-folio-count>1 / 5</span>
+    <button type="button" data-folio-next><span class="lang-zh">下一页</span><span class="lang-en">Next</span></button>
+  </div>
+  <p class="folio-label" data-folio-label><span class="lang-zh">封面</span><span class="lang-en">Cover</span></p>
+  <nav class="folio-sections" aria-label="Portfolio sections">
+    <button type="button" data-folio-jump="0" class="is-on"><span class="lang-zh">封面</span><span class="lang-en">Cover</span></button><button type="button" data-folio-jump="1"><span class="lang-zh">数据转译</span><span class="lang-en">Data Translation</span></button><button type="button" data-folio-jump="2"><span class="lang-zh">艺术实现</span><span class="lang-en">Artistic Implementation</span></button><button type="button" data-folio-jump="3"><span class="lang-zh">最终成果</span><span class="lang-en">Final outcome</span></button>
+  </nav>
+</section>
+</article>
+
+<div class="case-layout">
+<section class="case-intro">
+    <div class="case-about">
+      <p class="project-tags">
+        <span class="project-tag"><span class="lang-zh">数据可视化</span><span class="lang-en">Data Art</span></span>
+        <span class="project-tag"><span class="lang-zh">ChinaVISAP'24 Outstanding Entries</span><span class="lang-en">ChinaVISAP'24 Outstanding Entries</span></span>
+        <span class="project-tag"><span class="lang-zh">釜山 IDEA Award</span><span class="lang-en">Busan IDEA Award</span></span>
+      </p>
+      <p class="case-label"><span class="lang-zh">概述</span><span class="lang-en">About</span></p>
+      <div class="case-about-body">
+        <p class="lang-zh">这是一个数据驱动的艺术项目，把泾河与渭河的生态指标转成动态视觉叙事。灵感来自陕西西安高陵区两河交汇的「泾渭分明」：清浊并行、不相混淆。</p>
+        <p class="lang-en">This is a data-driven art project that turns ecological indicators of the Jing and Wei rivers into dynamic visual narratives. It is inspired by “Jingwei Mingfen,” the confluence of the two rivers in Gaoling District, Xi’an, Shaanxi, where clear and turbid waters run side by side without mixing.</p>
+      </div>
+    </div>
+    <dl class="case-meta">
+      <div class="case-meta-item">
+        <dt><span class="lang-zh">类型</span><span class="lang-en">Type</span></dt>
+        <dd><span class="lang-zh">数据可视化</span><span class="lang-en">Data art</span></dd>
+      </div>
+      <div class="case-meta-item">
+        <dt><span class="lang-zh">影像</span><span class="lang-en">Video</span></dt>
+        <dd><a href="https://youtu.be/VRVeLQW2mcg">youtu.be/VRVeLQW2mcg</a></dd>
+      </div>
+    </dl>
+  </section>
+<div class="case-main">
+<section class="case-spreads" aria-label="Project pages">
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p27.webp" alt="JING&WEI · Cover (portfolio p.27)" width="2000" height="708" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p28.webp" alt="JING&WEI · Data Translation (portfolio p.28)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p29.webp" alt="JING&WEI · Artistic Implementation (portfolio p.29)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p30.webp" alt="JING&WEI · Final outcome (portfolio p.30)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p31.webp" alt="JING&WEI · Final outcome (portfolio p.31)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+</section>
+<section class="case-body">
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">数据与映射</span><span class="lang-en">Data and mapping</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">数据来自国家地球系统科学数据中心与全球土壤侵蚀与河流泥沙数据平台，我分析了 2013–2020 年两河的泥沙与岸边植被，把泥沙映射为冷暖色，把植被覆盖映射为绿色强度，再用 p5.js 做粒子效果，并以 Blender 补充碰撞与形态。</p>
+<p class="lang-en">Data come from the National Earth System Science Data Center and a global soil-erosion and river-sediment platform. I analyzed sediment and bank-side vegetation of the two rivers from 2013–2020, mapped sediment to warm and cool colors, mapped vegetation coverage to green intensity, then built particle effects in p5.js and used Blender to supplement collision and form.</p>
+  </div>
+</div>
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">装置呈现</span><span class="lang-en">Installation</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">装置以球体呈现 2013–2017 等年份的泥沙与植被状态，循环播放可视化，另有可裸眼观看的立体小球。两条河清浊并行、不相混淆，数据也一样：我不替它们下结论，只是把八年的变化放到你面前。</p>
+<p class="lang-en">The installation presents sediment and vegetation states for years such as 2013–2017 as spheres, looping the visualization, with an additional small stereoscopic ball that can be viewed with the naked eye. The two rivers run clear and turbid side by side without mixing—and so does the data: I do not conclude for them; I only put eight years of change in front of you.</p>
+  </div>
+</div>
+</section>
+</div>
+<aside class="case-thumbs" data-case-thumbs aria-label="Project thumbnails"></aside>
+</div>
+
+<nav class="case-next">
+  <p class="case-next-label"><span class="lang-zh">下一个项目</span><span class="lang-en">Next project</span></p>
+  <a class="case-next-link" href="win.html" style="--next-swatch: #6fbf3a">WIN</a>
+</nav>
+</main>
+<footer class="site-footer site-footer-bar">
+  <div class="wrap footer-bar-inner">
+    <p class="footer-copy">sunhaoran © 2026</p>
+    <button type="button" class="footer-topbtn" data-back-to-top>
+      <span class="lang-zh">回到顶部 ↑</span>
+      <span class="lang-en">Back to top ↑</span>
+    </button>
+  </div>
+</footer>
+<script src="../js/main.js?v=theme10"></script>
+<script src="../js/page-transition.js?v=curtain2"></script>
+</body>
+</html>

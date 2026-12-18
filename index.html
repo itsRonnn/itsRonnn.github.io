@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "dark" && t !== "light") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>孙浩燃 · SUN Haoran</title>
+  <meta name="description" content="孙浩燃的个人作品集。中国美术学院产品设计学士，香港科技大学 MSc(TLE) 在读，现居香港。">
+  <link rel="stylesheet" href="css/styles.css?v=curtain3">
+  <link rel="stylesheet" href="css/splash.css?v=splash23">
+  <link rel="icon" href="favicon.ico?v=avatar1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=avatar1">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=avatar1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="孙浩燃 SUN Haoran">
+  <meta property="og:title" content="孙浩燃 · SUN Haoran">
+  <meta property="og:description" content="孙浩燃的个人作品集。中国美术学院产品设计学士，香港科技大学 MSc(TLE) 在读，现居香港。">
+  <meta property="og:url" content="https://itsRonnn.github.io/">
+  <meta property="og:image" content="https://itsRonnn.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="孙浩燃的黑白线条头像">
+  <meta name="twitter:card" content="summary">
+  <meta itemprop="image" content="https://itsRonnn.github.io/og-image.png">
+  <style>
+    .folder-back, .folder-cast::after { clip-path: url(#folderShape); }
+    .folder-flap { clip-path: url(#flapShape); }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (/(?:\?|&)splash=(?:1|force)(?:&|$)/.test(location.search)) {
+          /* always play when forced */
+        } else if (location.hash) {
+          return;
+        } else if (sessionStorage.getItem("sunhaoran-splash") === "1") {
+          return;
+        }
+      } catch (err) {
+        return;
+      }
+      document.documentElement.classList.add("is-splash");
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("is-splash-reduced");
+        }
+      } catch (e2) {}
+      window.__splashSafety = window.setTimeout(function () {
+        document.documentElement.classList.remove("is-splash", "is-splash-reduced");
+        try { sessionStorage.setItem("sunhaoran-splash", "1"); } catch (e) {}
+      }, 7000);
+    })();
+  </script>
+</head>
+<body>
+<div class="splash" data-splash role="dialog" aria-modal="true" aria-labelledby="splash-title" tabindex="-1">
+  <p id="splash-title" class="visually-hidden">SUN HAORAN. PORTFOLIO.</p>
+  <p class="visually-hidden"><span class="lang-zh">点击、点按或按 Esc 可跳过开场。</span><span class="lang-en">Click, tap, or press Esc to skip the intro.</span></p>
+  <p class="splash-skip-hint" aria-hidden="true"><span class="lang-zh">点击、点按或按 Esc 可跳过开场</span><span class="lang-en">Click, tap, or press Esc to skip</span></p>
+  <canvas class="splash-canvas" data-splash-canvas aria-hidden="true"></canvas>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><span class="lang-zh">孙浩燃<small>SUN Haoran</small></span><span class="lang-en">SUN Haoran</span></a>
+    <nav class="nav-row" aria-label="Primary">
+      <a href="index.html#work" aria-current="page"><span class="lang-zh">作品</span><span class="lang-en">Work</span></a>
+      <a href="about.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a>
+      <a href="archive.html"><span class="lang-zh">更多</span><span class="lang-en">More</span></a>
+      <a href="contact.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="切换为深色主题"></button>
+      <button type="button" class="lang-toggle" data-lang-toggle aria-pressed="false">EN</button>
+    </nav>
+  </div>
+</header>
+<main>
+<!--
+  After splash: LE:MA-like perspective stack of project covers as the first viewport.
+  Then a compact identity strip, then contact.
+-->
+<section class="cases-deck" id="work" data-cases-deck>
+  <div class="cases-deck-index" data-cases-index aria-live="polite">
+    <span class="cases-deck-index-num">01</span>
+    <span class="cases-deck-index-total">/05</span>
+  </div>
+
+  <!-- Huy-like project directory / TOC, top-left -->
+  <nav class="cases-deck-toc" data-cases-toc aria-label="Project directory">
+    <p class="cases-deck-toc-label"><span class="lang-zh">目录</span><span class="lang-en">Index</span></p>
+    <ol class="cases-deck-toc-list">
+      <li><button type="button" class="cases-deck-toc-item is-active" data-cases-toc-item data-toc-index="0"><span class="cases-deck-toc-num">01</span><span class="cases-deck-toc-name">WIN</span></button></li>
+      <li><button type="button" class="cases-deck-toc-item" data-cases-toc-item data-toc-index="1"><span class="cases-deck-toc-num">02</span><span class="cases-deck-toc-name">Meridian Flow</span></button></li>
+      <li><button type="button" class="cases-deck-toc-item" data-cases-toc-item data-toc-index="2"><span class="cases-deck-toc-num">03</span><span class="cases-deck-toc-name">The Echo</span></button></li>
+      <li><button type="button" class="cases-deck-toc-item" data-cases-toc-item data-toc-index="3"><span class="cases-deck-toc-num">04</span><span class="cases-deck-toc-name">EcoSculpt Bot</span></button></li>
+      <li><button type="button" class="cases-deck-toc-item" data-cases-toc-item data-toc-index="4"><span class="cases-deck-toc-num">05</span><span class="cases-deck-toc-name">JING&amp;WEI</span></button></li>
+    </ol>
+  </nav>
+
+  <!-- Dots + covers (sized to TOC); caption centered in leftover space below -->
+  <div class="cases-deck-core" data-cases-core>
+    <div class="cases-deck-main" data-cases-main>
+    <div class="cases-deck-progress">
+      <div class="cases-deck-dots" data-cases-dots aria-label="Projects"></div>
+    </div>
+
+    <div class="cases-deck-stage" data-cases-stage>
+      <!-- Order = Project 01–05: WIN → Meridian → Echo → EcoSculpt → JING&WEI -->
+      <a class="cases-card is-front" href="work/win.html" data-cases-card
+         data-title="WIN"
+         data-kicker-zh="游戏设计" data-kicker-en="Game"
+         data-tags-zh="游戏设计" data-tags-en="Game"
+         data-brief-zh="在 Windows PC 上、用 Processing 制作的街机 / 迷宫追逐游戏。"
+         data-brief-en="An arcade / maze-chase game for Windows PC, made with Processing."
+         data-swatch="#6fbf3a">
+        <span class="cases-card-in"><img src="images/covers/win.webp" alt="WIN" width="2000" height="707" decoding="async"></span>
+      </a>
+      <a class="cases-card" href="work/meridian-flow.html" data-cases-card
+         data-title="Meridian Flow"
+         data-kicker-zh="可穿戴产品设计" data-kicker-en="Wearable Product Design"
+         data-tags-zh="可穿戴产品设计" data-tags-en="Wearable Product Design"
+         data-brief-zh="面对运动后恢复产品既不够便携、也不够好看的空档，把中医经络与柔性气囊结合起来，做成一套可以穿出门、也能在回家路上开始按摩的运动恢复服装。"
+         data-brief-en="Against a gap in portable and visually considered post-exercise recovery, the project combines meridian theory with soft pneumatic structures in a recovery garment for daily wear."
+         data-swatch="#8a8a8a">
+        <span class="cases-card-in"><img src="images/covers/meridian.webp" alt="Meridian Flow" width="2000" height="707" decoding="async"></span>
+      </a>
+      <a class="cases-card" href="work/the-echo.html" data-cases-card
+         data-title="The Echo"
+         data-kicker-zh="服务、交互与产品原型" data-kicker-en="Service, Interaction &amp; Prototype"
+         data-tags-zh="服务、交互与产品原型" data-tags-en="Service, Interaction &amp; Prototype"
+         data-brief-zh="源于殡葬行业对人文关怀与文化传承的关注：把人工智能与传统书信结合起来，让在世亲人收到模仿逝者笔迹与表达方式的个性化回信。"
+         data-brief-en="Born from the funeral industry’s focus on humanistic care: blending AI and letter exchange so the bereaved receive personalized messages modeled after a late loved one’s writing."
+         data-swatch="#c4a265">
+        <span class="cases-card-in"><img src="images/covers/echo.webp" alt="The Echo" width="2000" height="707" decoding="async"></span>
+      </a>
+      <a class="cases-card" href="work/ecosculpt-bot.html" data-cases-card
+         data-title="EcoSculpt Bot"
+         data-kicker-zh="产品、结构实验与应用界面" data-kicker-en="Product, Structure &amp; App UI"
+         data-tags-zh="产品、结构实验与应用界面" data-tags-en="Product, Structure &amp; App UI"
+         data-brief-zh="面向再生城市立面的人工智能植物 3D 打印：用特殊材料打印由 AI 生成或手工设计的三维图案，并结合现场温湿度、建筑角度与光照。"
+         data-brief-en="AI-driven botanical 3D printing for regenerative urban facades—printing AI- or hand-designed patterns with materials tuned to site temperature, humidity, angle, and light."
+         data-swatch="#3d7a52">
+        <span class="cases-card-in"><img src="images/covers/ecosculpt.webp" alt="EcoSculpt Bot" width="2000" height="707" decoding="async"></span>
+      </a>
+      <a class="cases-card" href="work/jingwei.html" data-cases-card
+         data-title="JING&amp;WEI"
+         data-kicker-zh="数据可视化" data-kicker-en="Data Art"
+         data-tags-zh="数据可视化" data-tags-en="Data Art"
+         data-brief-zh="把泾河与渭河的生态指标转成动态视觉叙事，灵感来自两河交汇的「泾渭分明」。"
+         data-brief-en="Ecological indicators of the Jing and Wei rivers as dynamic visual narratives—inspired by their clear confluence."
+         data-swatch="#2f5f8a">
+        <span class="cases-card-in"><img src="images/covers/jingwei.webp" alt="JING&amp;WEI" width="2000" height="707" decoding="async"></span>
+      </a>
+    </div>
+    </div>
+
+    <div class="cases-deck-caption-slot">
+      <div class="cases-deck-caption" data-cases-caption>
+        <h2 class="cases-deck-title" data-cases-title>WIN</h2>
+        <p class="project-tags project-tags--deck" data-cases-tags>
+          <span class="project-tag"><span class="lang-zh">游戏设计</span><span class="lang-en">Game</span></span>
+        </p>
+        <hr class="cases-deck-rule" aria-hidden="true">
+        <p class="cases-deck-brief" data-cases-brief>
+          <span class="lang-zh">在 Windows PC 上、用 Processing 制作的街机 / 迷宫追逐游戏。</span>
+          <span class="lang-en">An arcade / maze-chase game for Windows PC, made with Processing.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-hero home-hero--compact" data-mouse-follow data-frames='["images/covers/win.webp","images/covers/meridian.webp","images/covers/echo.webp","images/covers/ecosculpt.webp","images/covers/jingwei.webp"]'>
+  <div class="hero-gridlines" aria-hidden="true"></div>
+  <div class="hero-follow" data-follow-stage aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <figure class="hero-portrait">
+      <img src="images/photos/portrait.webp" alt="孙浩燃黑白半身肖像，深色毛衣，面向镜头" width="336" height="448">
+    </figure>
+    <div class="hero-name">
+      <h1><span class="lang-zh">孙浩燃</span><span class="lang-en">SUN Haoran</span></h1>
+      <p class="hero-name-en"><span class="lang-zh">SUN HAORAN</span></p>
+    </div>
+    <div class="hero-copy">
+      <p class="lang-zh">关注<span class="accent">产品与交互</span>。中国美术学院产品设计（工业设计）学士，香港科技大学 MSc(TLE) 在读，现居香港。</p>
+      <p class="lang-en">Working at the intersection of <span class="accent">product and interaction</span>. BA in Product Design (Industrial Design), China Academy of Art. Full-time MSc(TLE) at HKUST, based in Hong Kong.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact-stage site-footer" id="contact" data-contact-stage>
+  <div class="contact-stage-frame">
+    <header class="contact-stage-top">
+      <p class="contact-stage-kicker">
+        <span class="lang-zh">联系</span>
+        <span class="lang-en">Contact</span>
+      </p>
+      <p class="contact-stage-index" aria-hidden="true">05 / 05</p>
+    </header>
+
+    <div class="contact-stage-main">
+      <a class="contact-stage-email" href="mailto:haoransun2026@163.com">
+        <span class="contact-stage-email-text">haoransun2026@163.com</span>
+        <span class="contact-stage-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7"/>
+            <path d="M8 7h9v9"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <footer class="contact-stage-bottom">
+      <p class="contact-stage-copy">sunhaoran © 2026</p>
+      <button type="button" class="contact-stage-topbtn" data-back-to-top>
+        <span class="lang-zh">回到顶部 ↑</span>
+        <span class="lang-en">Back to top ↑</span>
+      </button>
+    </footer>
+  </div>
+</section>
+</main>
+<script src="js/splash.js?v=splash34"></script>
+<script src="js/main.js?v=theme10"></script>
+<script src="js/page-transition.js?v=curtain2"></script>
+<script src="js/cases-deck.js?v=deck-enter10"></script>
+</body>
+</html>

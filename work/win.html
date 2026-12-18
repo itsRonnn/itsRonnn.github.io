@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "dark" && t !== "light") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var k = "sunhaoran-curtain";
+        var raw = sessionStorage.getItem(k);
+        if (!raw) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type === "back_forward") {
+          sessionStorage.removeItem(k);
+          return;
+        }
+        sessionStorage.removeItem(k);
+        window.__SUN_CURTAIN__ = JSON.parse(raw);
+        if (window.__SUN_CURTAIN__ && window.__SUN_CURTAIN__.swatch) {
+          document.documentElement.style.setProperty("--curtain-bg", window.__SUN_CURTAIN__.swatch);
+        }
+        document.documentElement.classList.add("has-curtain-pending");
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WIN</title>
+  <meta name="description" content="WIN：用 Processing 制作的街机 / 迷宫追逐游戏。">
+  <link rel="stylesheet" href="../css/styles.css?v=caserestore1">
+  <link rel="icon" href="../favicon.ico?v=avatar1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=avatar1">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png?v=avatar1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="孙浩燃 SUN Haoran">
+  <meta property="og:title" content="WIN · 孙浩燃 SUN Haoran">
+  <meta property="og:description" content="WIN：用 Processing 制作的街机 / 迷宫追逐游戏。">
+  <meta property="og:url" content="https://itsRonnn.github.io/work/win.html">
+  <meta property="og:image" content="https://itsRonnn.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="孙浩燃的黑白线条头像">
+  <meta name="twitter:card" content="summary">
+  <meta itemprop="image" content="https://itsRonnn.github.io/og-image.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html"><span class="lang-zh">孙浩燃<small>SUN Haoran</small></span><span class="lang-en">SUN Haoran</span></a>
+    <nav class="nav-row" aria-label="Primary">
+      <a href="../index.html#work" aria-current="page"><span class="lang-zh">作品</span><span class="lang-en">Work</span></a>
+      <a href="../about.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a>
+      <a href="../archive.html"><span class="lang-zh">更多</span><span class="lang-en">More</span></a>
+      <a href="../contact.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="切换为深色主题"></button>
+      <button type="button" class="lang-toggle" data-lang-toggle aria-pressed="false">EN</button>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="case-hero">
+  <header class="case-title">
+    <h1>WIN</h1>
+    <p class="case-sub"><span class="lang-zh">游戏设计</span><span class="lang-en">Game Design</span></p>
+  </header>
+<section class="folio-band wrap-wide" data-folio="{&quot;pages&quot;: [{&quot;src&quot;: &quot;../images/pages/p01.webp&quot;, &quot;alt&quot;: &quot;WIN · Cover (portfolio p.1)&quot;, &quot;label_zh&quot;: &quot;封面&quot;, &quot;label_en&quot;: &quot;Cover&quot;, &quot;section&quot;: &quot;cover&quot;, &quot;page&quot;: 1}, {&quot;src&quot;: &quot;../images/pages/p02.webp&quot;, &quot;alt&quot;: &quot;WIN · Social Phenomenon / Research (portfolio p.2)&quot;, &quot;label_zh&quot;: &quot;社会现象 / 调研&quot;, &quot;label_en&quot;: &quot;Social Phenomenon / Research&quot;, &quot;section&quot;: &quot;social&quot;, &quot;page&quot;: 2}, {&quot;src&quot;: &quot;../images/pages/p03.webp&quot;, &quot;alt&quot;: &quot;WIN · Design Thinking (portfolio p.3)&quot;, &quot;label_zh&quot;: &quot;设计思考&quot;, &quot;label_en&quot;: &quot;Design Thinking&quot;, &quot;section&quot;: &quot;thinking&quot;, &quot;page&quot;: 3}, {&quot;src&quot;: &quot;../images/pages/p04.webp&quot;, &quot;alt&quot;: &quot;WIN · Mechanic Narrative (portfolio p.4)&quot;, &quot;label_zh&quot;: &quot;机制叙事&quot;, &quot;label_en&quot;: &quot;Mechanic Narrative&quot;, &quot;section&quot;: &quot;mechanic&quot;, &quot;page&quot;: 4}, {&quot;src&quot;: &quot;../images/pages/p05.webp&quot;, &quot;alt&quot;: &quot;WIN · Mouldeling&amp;Programming (portfolio p.5)&quot;, &quot;label_zh&quot;: &quot;建模与编程&quot;, &quot;label_en&quot;: &quot;Mouldeling&amp;Programming&quot;, &quot;section&quot;: &quot;final&quot;, &quot;page&quot;: 5}]}" tabindex="0">
+  <div class="folio-stage-wrap">
+  <div class="folio-stage" data-tilt>
+    <div class="folio-3d">
+      <div class="folio-mat back" aria-hidden="true"></div>
+      <div class="folio-mat mid" aria-hidden="true"></div>
+      <div class="folio-frame">
+        <img class="folio-page" src="../images/pages/p01.webp" alt="WIN · Cover (portfolio p.1)" width="2000" height="708">
+      </div>
+    </div>
+  </div>
+  <a class="folio-project-nav folio-project-nav--next" href="meridian-flow.html" aria-label="Next project: Meridian Flow"><svg class="folio-project-nav__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M17.5 8.5 L32.5 24 L17.5 39.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+
+
+
+  <div class="folio-controls">
+    <button type="button" data-folio-prev><span class="lang-zh">上一页</span><span class="lang-en">Prev</span></button>
+    <span class="folio-count" data-folio-count>1 / 5</span>
+    <button type="button" data-folio-next><span class="lang-zh">下一页</span><span class="lang-en">Next</span></button>
+  </div>
+  <p class="folio-label" data-folio-label><span class="lang-zh">封面</span><span class="lang-en">Cover</span></p>
+  <nav class="folio-sections" aria-label="Portfolio sections">
+    <button type="button" data-folio-jump="0" class="is-on"><span class="lang-zh">封面</span><span class="lang-en">Cover</span></button><button type="button" data-folio-jump="1"><span class="lang-zh">社会现象 / 调研</span><span class="lang-en">Social Phenomenon / Research</span></button><button type="button" data-folio-jump="2"><span class="lang-zh">设计思考</span><span class="lang-en">Design Thinking</span></button><button type="button" data-folio-jump="3"><span class="lang-zh">机制叙事</span><span class="lang-en">Mechanic Narrative</span></button><button type="button" data-folio-jump="4"><span class="lang-zh">建模与编程</span><span class="lang-en">Mouldeling&amp;Programming</span></button>
+  </nav>
+</section>
+</article>
+
+<div class="case-layout">
+<section class="case-intro">
+    <div class="case-about">
+      <p class="project-tags">
+        <span class="project-tag"><span class="lang-zh">游戏设计</span><span class="lang-en">Game</span></span>
+      </p>
+      <p class="case-label"><span class="lang-zh">概述</span><span class="lang-en">About</span></p>
+      <div class="case-about-body">
+        <p class="lang-zh">WIN 是一款在 Windows PC 上用 Processing 制作的街机迷宫追逐游戏。玩家以一颗空白的白球进入一个靠染色分配身份的世界：顺从、竞争或抵抗，都会改变你的形态、纯度与命运。</p>
+        <p class="lang-en">WIN is an arcade maze-chase game for Windows PC, made with Processing. Players enter as a blank white ball into a world where identity is assigned through coloring: complying, competing, or resisting all change your form, purity, and fate.</p>
+        <p class="lang-zh">灵感来自「社会是个大染缸」。机制上参考了 Snake、Pac-Man、2048 与 Flappy Bird，把身份焦虑做成可玩的规则——胜利究竟是靠拢、存活，还是保住自己？</p>
+        <p class="lang-en">Inspired by the saying “Society is a big dye vat.” Mechanically it draws on Snake, Pac-Man, 2048, and Flappy Bird, turning identity anxiety into playable rules—is victory about aligning, surviving, or keeping yourself?</p>
+      </div>
+    </div>
+    <dl class="case-meta">
+      <div class="case-meta-item">
+        <dt><span class="lang-zh">类型</span><span class="lang-en">Type</span></dt>
+        <dd><span class="lang-zh">游戏设计</span><span class="lang-en">Game Design</span></dd>
+      </div>
+      <div class="case-meta-item">
+        <dt><span class="lang-zh">工具</span><span class="lang-en">Tools</span></dt>
+        <dd>Processing</dd>
+      </div>
+    </dl>
+  </section>
+<div class="case-main">
+<section class="case-spreads" aria-label="Project pages">
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p01.webp" alt="WIN · Cover (portfolio p.1)" width="2000" height="708" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p02.webp" alt="WIN · Social Phenomenon / Research (portfolio p.2)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p03.webp" alt="WIN · Design Thinking (portfolio p.3)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p04.webp" alt="WIN · Mechanic Narrative (portfolio p.4)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p05.webp" alt="WIN · Mouldeling&Programming (portfolio p.5)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+</section>
+<section class="case-body">
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">机制</span><span class="lang-en">Mechanics</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">吸收比自己小的彩色实体可以增加进度，但会污染纯度、降低速度；暴露在追捕者的辐射下能快速获得进度，代价是损失生命；净化可以恢复纯度，却会褪色并增加暴露风险。每一次选择都在「变得更强」和「保持自己」之间取舍。</p>
+<p class="lang-en">Absorbing smaller colored entities increases progress but pollutes purity and slows you down; exposure to a hunter’s radiation gains progress quickly at the cost of life; purifying restores purity but fades color and raises exposure risk. Every choice is a trade-off between “growing stronger” and “staying yourself.”</p>
+  </div>
+</div>
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">试玩后调整</span><span class="lang-en">Post-playtest adjustments</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">试玩时大家说玩法偏少，我就让规则自己长出难度：吃得越多，移动越慢、颜色变化越大；某些颜色的豆子能把速度找回来，追捕者的速度也会随局势变。越想赢，越不像原来的自己——这正是这个游戏想让你亲手感受到的。</p>
+<p class="lang-en">During playtests people said the gameplay felt limited, so I let the rules grow their own difficulty: the more you eat, the slower you move and the more your color shifts; certain colored beans can bring speed back, and hunters’ speed also changes with the situation. The more you want to win, the less you look like yourself—that is exactly what this game wants you to feel firsthand.</p>
+  </div>
+</div>
+</section>
+</div>
+<aside class="case-thumbs" data-case-thumbs aria-label="Project thumbnails"></aside>
+</div>
+
+<nav class="case-next">
+  <p class="case-next-label"><span class="lang-zh">下一个项目</span><span class="lang-en">Next project</span></p>
+  <a class="case-next-link" href="meridian-flow.html" style="--next-swatch: #8a8a8a">Meridian Flow</a>
+</nav>
+</main>
+<footer class="site-footer site-footer-bar">
+  <div class="wrap footer-bar-inner">
+    <p class="footer-copy">sunhaoran © 2026</p>
+    <button type="button" class="footer-topbtn" data-back-to-top>
+      <span class="lang-zh">回到顶部 ↑</span>
+      <span class="lang-en">Back to top ↑</span>
+    </button>
+  </div>
+</footer>
+<script src="../js/main.js?v=theme10"></script>
+<script src="../js/page-transition.js?v=curtain2"></script>
+</body>
+</html>

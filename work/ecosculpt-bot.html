@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "dark" && t !== "light") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var k = "sunhaoran-curtain";
+        var raw = sessionStorage.getItem(k);
+        if (!raw) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type === "back_forward") {
+          sessionStorage.removeItem(k);
+          return;
+        }
+        sessionStorage.removeItem(k);
+        window.__SUN_CURTAIN__ = JSON.parse(raw);
+        if (window.__SUN_CURTAIN__ && window.__SUN_CURTAIN__.swatch) {
+          document.documentElement.style.setProperty("--curtain-bg", window.__SUN_CURTAIN__.swatch);
+        }
+        document.documentElement.classList.add("has-curtain-pending");
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EcoSculpt Bot</title>
+  <meta name="description" content="EcoSculpt Bot：面向城市立面的植物辅助 3D 打印机器人。">
+  <link rel="stylesheet" href="../css/styles.css?v=caserestore1">
+  <link rel="icon" href="../favicon.ico?v=avatar1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=avatar1">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png?v=avatar1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="孙浩燃 SUN Haoran">
+  <meta property="og:title" content="EcoSculpt Bot · 孙浩燃 SUN Haoran">
+  <meta property="og:description" content="EcoSculpt Bot：面向城市立面的植物辅助 3D 打印机器人。">
+  <meta property="og:url" content="https://itsRonnn.github.io/work/ecosculpt-bot.html">
+  <meta property="og:image" content="https://itsRonnn.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="孙浩燃的黑白线条头像">
+  <meta name="twitter:card" content="summary">
+  <meta itemprop="image" content="https://itsRonnn.github.io/og-image.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html"><span class="lang-zh">孙浩燃<small>SUN Haoran</small></span><span class="lang-en">SUN Haoran</span></a>
+    <nav class="nav-row" aria-label="Primary">
+      <a href="../index.html#work" aria-current="page"><span class="lang-zh">作品</span><span class="lang-en">Work</span></a>
+      <a href="../about.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a>
+      <a href="../archive.html"><span class="lang-zh">更多</span><span class="lang-en">More</span></a>
+      <a href="../contact.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="切换为深色主题"></button>
+      <button type="button" class="lang-toggle" data-lang-toggle aria-pressed="false">EN</button>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="case-hero">
+  <header class="case-title">
+    <h1>EcoSculpt Bot</h1>
+    <p class="case-sub"><span class="lang-zh">面向再生城市立面的人工智能植物 3D 打印</span><span class="lang-en">AI-Driven Botanical 3D Printing for Regenerative Urban Facades</span></p>
+  </header>
+<section class="folio-band wrap-wide" data-folio="{&quot;pages&quot;: [{&quot;src&quot;: &quot;../images/pages/p20.webp&quot;, &quot;alt&quot;: &quot;EcoSculpt Bot · Cover (portfolio p.20)&quot;, &quot;label_zh&quot;: &quot;封面&quot;, &quot;label_en&quot;: &quot;Cover&quot;, &quot;section&quot;: &quot;cover&quot;, &quot;page&quot;: 20}, {&quot;src&quot;: &quot;../images/pages/p21.webp&quot;, &quot;alt&quot;: &quot;EcoSculpt Bot · Background (portfolio p.21)&quot;, &quot;label_zh&quot;: &quot;背景&quot;, &quot;label_en&quot;: &quot;Background&quot;, &quot;section&quot;: &quot;background&quot;, &quot;page&quot;: 21}, {&quot;src&quot;: &quot;../images/pages/p22.webp&quot;, &quot;alt&quot;: &quot;EcoSculpt Bot · Interview: On Vertical Greening (portfolio p.22)&quot;, &quot;label_zh&quot;: &quot;访谈：关于垂直绿化&quot;, &quot;label_en&quot;: &quot;Interview: On Vertical Greening&quot;, &quot;section&quot;: &quot;interview&quot;, &quot;page&quot;: 22}, {&quot;src&quot;: &quot;../images/pages/p23.webp&quot;, &quot;alt&quot;: &quot;EcoSculpt Bot · Product Appearance Exploration (portfolio p.23)&quot;, &quot;label_zh&quot;: &quot;产品外观探索&quot;, &quot;label_en&quot;: &quot;Product Appearance Exploration&quot;, &quot;section&quot;: &quot;appearance&quot;, &quot;page&quot;: 23}, {&quot;src&quot;: &quot;../images/pages/p24.webp&quot;, &quot;alt&quot;: &quot;EcoSculpt Bot · Product Deconstruction (portfolio p.24)&quot;, &quot;label_zh&quot;: &quot;产品解构&quot;, &quot;label_en&quot;: &quot;Product Deconstruction&quot;, &quot;section&quot;: &quot;deconstruction&quot;, &quot;page&quot;: 24}, {&quot;src&quot;: &quot;../images/pages/p25.webp&quot;, &quot;alt&quot;: &quot;EcoSculpt Bot · Product Usage Process and UI Design (portfolio p.25)&quot;, &quot;label_zh&quot;: &quot;使用流程与界面设计&quot;, &quot;label_en&quot;: &quot;Product Usage Process and UI Design&quot;, &quot;section&quot;: &quot;ui&quot;, &quot;page&quot;: 25}, {&quot;src&quot;: &quot;../images/pages/p26.webp&quot;, &quot;alt&quot;: &quot;EcoSculpt Bot · Final output (portfolio p.26)&quot;, &quot;label_zh&quot;: &quot;最终成果&quot;, &quot;label_en&quot;: &quot;Final output&quot;, &quot;section&quot;: &quot;final&quot;, &quot;page&quot;: 26}]}" tabindex="0">
+  <div class="folio-stage-wrap">
+  <a class="folio-project-nav folio-project-nav--prev" href="the-echo.html" aria-label="Previous project: The Echo"><svg class="folio-project-nav__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M30.5 8.5 L15.5 24 L30.5 39.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="folio-stage" data-tilt>
+    <div class="folio-3d">
+      <div class="folio-mat back" aria-hidden="true"></div>
+      <div class="folio-mat mid" aria-hidden="true"></div>
+      <div class="folio-frame">
+        <img class="folio-page" src="../images/pages/p20.webp" alt="EcoSculpt Bot · Cover (portfolio p.20)" width="2000" height="708">
+      </div>
+    </div>
+  </div>
+  <a class="folio-project-nav folio-project-nav--next" href="jingwei.html" aria-label="Next project: JING&WEI"><svg class="folio-project-nav__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M17.5 8.5 L32.5 24 L17.5 39.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+
+
+
+  <div class="folio-controls">
+    <button type="button" data-folio-prev><span class="lang-zh">上一页</span><span class="lang-en">Prev</span></button>
+    <span class="folio-count" data-folio-count>1 / 7</span>
+    <button type="button" data-folio-next><span class="lang-zh">下一页</span><span class="lang-en">Next</span></button>
+  </div>
+  <p class="folio-label" data-folio-label><span class="lang-zh">封面</span><span class="lang-en">Cover</span></p>
+  <nav class="folio-sections" aria-label="Portfolio sections">
+    <button type="button" data-folio-jump="0" class="is-on"><span class="lang-zh">封面</span><span class="lang-en">Cover</span></button><button type="button" data-folio-jump="1"><span class="lang-zh">背景</span><span class="lang-en">Background</span></button><button type="button" data-folio-jump="2"><span class="lang-zh">访谈：关于垂直绿化</span><span class="lang-en">Interview: On Vertical Greening</span></button><button type="button" data-folio-jump="3"><span class="lang-zh">产品外观探索</span><span class="lang-en">Product Appearance Exploration</span></button><button type="button" data-folio-jump="4"><span class="lang-zh">产品解构</span><span class="lang-en">Product Deconstruction</span></button><button type="button" data-folio-jump="5"><span class="lang-zh">使用流程与界面设计</span><span class="lang-en">Product Usage Process and UI Design</span></button><button type="button" data-folio-jump="6"><span class="lang-zh">最终成果</span><span class="lang-en">Final output</span></button>
+  </nav>
+</section>
+</article>
+
+<div class="case-layout">
+<section class="case-intro">
+    <div class="case-about">
+      <p class="project-tags">
+        <span class="project-tag"><span class="lang-zh">产品、结构实验与应用界面</span><span class="lang-en">Product, Structure &amp; App UI</span></span>
+      </p>
+      <p class="case-label"><span class="lang-zh">概述</span><span class="lang-en">About</span></p>
+      <div class="case-about-body">
+        <p class="lang-zh">EcoSculpt Bot 是一台植物辅助 3D 打印机器人，用特殊打印材料在室内或户外打印由人工智能生成或手工设计的三维图案，并结合环境中的温度、湿度、建筑角度与光照，打印更适合现场的植物支撑结构。配套应用用于生成图案、查看地理位置与天气，并提供交流社区。这是与阿里云合作的课程项目，过程使用阿里云 PAI 平台。</p>
+        <p class="lang-en">EcoSculpt Bot is a plant-assisted 3D printing robot that uses special print materials to print AI-generated or hand-designed three-dimensional patterns indoors or outdoors, and factors in temperature, humidity, building angle, and light to print plant-support structures better suited to the site. The companion app is for generating patterns, viewing location and weather, and hosting a community. This is a course project with Alibaba Cloud, using the Alibaba Cloud PAI platform.</p>
+      </div>
+    </div>
+    <dl class="case-meta">
+      <div class="case-meta-item">
+        <dt><span class="lang-zh">类型</span><span class="lang-en">Type</span></dt>
+        <dd><span class="lang-zh">产品、结构实验与应用界面</span><span class="lang-en">Product, Structure &amp; App UI</span></dd>
+      </div>
+      <div class="case-meta-item">
+        <dt><span class="lang-zh">影像</span><span class="lang-en">Video</span></dt>
+        <dd><a href="https://youtu.be/SkEbKCx_rSA">youtu.be/SkEbKCx_rSA</a></dd>
+      </div>
+    </dl>
+  </section>
+<div class="case-main">
+<section class="case-spreads" aria-label="Project pages">
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p20.webp" alt="EcoSculpt Bot · Cover (portfolio p.20)" width="2000" height="708" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p21.webp" alt="EcoSculpt Bot · Background (portfolio p.21)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p22.webp" alt="EcoSculpt Bot · Interview: On Vertical Greening (portfolio p.22)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p23.webp" alt="EcoSculpt Bot · Product Appearance Exploration (portfolio p.23)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p24.webp" alt="EcoSculpt Bot · Product Deconstruction (portfolio p.24)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p25.webp" alt="EcoSculpt Bot · Product Usage Process and UI Design (portfolio p.25)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p26.webp" alt="EcoSculpt Bot · Final output (portfolio p.26)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+</section>
+<section class="case-body">
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">问题与约束</span><span class="lang-en">Problem and constraints</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">研究从城市垂直绿化切入：它能补足平面绿化的不足，但也面临成本高、公众认知不足、维护负担重、植物多样性不够等问题。我把「人、自然、机器人」放在一起，把产品定位为面向建筑立面与文化艺术场所的植物辅助打印机器人，让植物、艺术与技术结合起来。</p>
+<p class="lang-en">The research starts from urban vertical greening: it can make up for limited flat landscaping, but also faces high cost, low public awareness, heavy maintenance, and insufficient plant diversity. I put “human, nature, and robot” together and positioned the product as a plant-assisted printing robot for building facades and cultural-art venues, bringing plants, art, and technology together.</p>
+  </div>
+</div>
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">关键取舍</span><span class="lang-en">Key decisions</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">外观探索使用阿里云 PAI 上类似 Stable Diffusion 的能力，先用 Kohya 标注并训练 LoRA，再用 ControlNet-Lineart 控制形态，并回到 Rhino 做初步建模后再次生成整体外观。</p>
+<p class="lang-en">Appearance exploration used Alibaba Cloud PAI capabilities similar to Stable Diffusion: first labeling and training LoRA with Kohya, then controlling form with ControlNet-Lineart, and returning to Rhino for preliminary modeling before generating the overall look again.</p>
+    <p class="lang-zh">结构上，我拆解了一支 3D 打印笔来理解加热挤出，用 Arduino Uno 做继电器定时控制；用开源图形软件和电机牵引钢笔，模拟喷嘴在平面上的运动；再用气泵在吸附面形成负压，使装置能贴在平整表面，并保持走线利落。</p>
+<p class="lang-en">Structurally, I dismantled a 3D printing pen to understand heated extrusion and used an Arduino Uno for timed relay control; open-source graphics software and a motor-driven pen simulated nozzle motion on a plane; an air pump created negative pressure on the suction face so the device can stick to flat surfaces while keeping wiring tidy.</p>
+    <p class="lang-zh">配套应用把使用流程收成五步：连接设备并绘制或生成可打印图像；选择文件并预热喷嘴；对准打印表面；加载并开始打印；结束后回到主页，由机器处理收料。</p>
+<p class="lang-en">The companion app folds the flow into five steps: connect the device and draw or generate printable images; choose a file and preheat the nozzle; align with the print surface; load and start printing; then return to the home screen while the machine handles material retrieval.</p>
+  </div>
+</div>
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">结果与边界</span><span class="lang-en">Outcomes and bounds</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">最后完成了产品外观、结构实验与应用界面并展出，演示视频见上方。图案不再只是贴在建筑表面，而是为这面墙的温度、湿度和光照生成的。真实立面上的长期使用与绿化效果，还需要时间验证。</p>
+<p class="lang-en">In the end I finished the product appearance, structural experiments, and app interface and exhibited them; the demo video is above. The pattern is no longer just stuck onto a building surface—it is generated for this wall’s temperature, humidity, and light. Long-term use on real facades and greening effects still need time to verify.</p>
+  </div>
+</div>
+</section>
+</div>
+<aside class="case-thumbs" data-case-thumbs aria-label="Project thumbnails"></aside>
+</div>
+
+<nav class="case-next">
+  <p class="case-next-label"><span class="lang-zh">下一个项目</span><span class="lang-en">Next project</span></p>
+  <a class="case-next-link" href="jingwei.html" style="--next-swatch: #2f5f8a">JING&amp;WEI</a>
+</nav>
+</main>
+<footer class="site-footer site-footer-bar">
+  <div class="wrap footer-bar-inner">
+    <p class="footer-copy">sunhaoran © 2026</p>
+    <button type="button" class="footer-topbtn" data-back-to-top>
+      <span class="lang-zh">回到顶部 ↑</span>
+      <span class="lang-en">Back to top ↑</span>
+    </button>
+  </div>
+</footer>
+<script src="../js/main.js?v=theme10"></script>
+<script src="../js/page-transition.js?v=curtain2"></script>
+</body>
+</html>

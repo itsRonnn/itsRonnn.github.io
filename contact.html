@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "dark" && t !== "light") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>联系</title>
+  <meta name="description" content="联系孙浩燃：haoransun2026@163.com">
+  <link rel="stylesheet" href="css/styles.css?v=theme10">
+  <link rel="icon" href="favicon.ico?v=avatar1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=avatar1">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=avatar1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="孙浩燃 SUN Haoran">
+  <meta property="og:title" content="联系 · 孙浩燃 SUN Haoran">
+  <meta property="og:description" content="联系孙浩燃：haoransun2026@163.com">
+  <meta property="og:url" content="https://itsRonnn.github.io/contact.html">
+  <meta property="og:image" content="https://itsRonnn.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="孙浩燃的黑白线条头像">
+  <meta name="twitter:card" content="summary">
+  <meta itemprop="image" content="https://itsRonnn.github.io/og-image.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><span class="lang-zh">孙浩燃<small>SUN Haoran</small></span><span class="lang-en">SUN Haoran</span></a>
+    <nav class="nav-row" aria-label="Primary">
+      <a href="index.html#work"><span class="lang-zh">作品</span><span class="lang-en">Work</span></a>
+      <a href="about.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a>
+      <a href="archive.html"><span class="lang-zh">更多</span><span class="lang-en">More</span></a>
+      <a href="contact.html" aria-current="page"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="切换为深色主题"></button>
+      <button type="button" class="lang-toggle" data-lang-toggle aria-pressed="false">EN</button>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap" style="padding:4rem 0 6rem;max-width:40rem">
+  <h1 style="font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);margin:0 0 1rem"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></h1>
+  <p class="contact-intent">
+    <span class="lang-zh">正在寻找交互设计与产品经理方向的实习机会，2028 年 2 月毕业。</span>
+    <span class="lang-en">Looking for internship opportunities in interaction design and product management. Graduating February 2028.</span>
+  </p>
+  <div class="contact-block">
+    <p><span class="tag">Email</span><br><a href="mailto:haoransun2026@163.com">haoransun2026@163.com</a></p>
+    <p><span class="tag"><span class="lang-zh">现居</span><span class="lang-en">Based in</span></span><br><span class="lang-zh">香港</span><span class="lang-en">Hong Kong</span></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer site-footer-bar">
+  <div class="wrap footer-bar-inner">
+    <p class="footer-copy">sunhaoran © 2026</p>
+    <button type="button" class="footer-topbtn" data-back-to-top>
+      <span class="lang-zh">回到顶部 ↑</span>
+      <span class="lang-en">Back to top ↑</span>
+    </button>
+  </div>
+</footer>
+<script src="js/main.js?v=theme10"></script>
+</body>
+</html>

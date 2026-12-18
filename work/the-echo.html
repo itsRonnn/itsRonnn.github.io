@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "dark" && t !== "light") t = "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var k = "sunhaoran-curtain";
+        var raw = sessionStorage.getItem(k);
+        if (!raw) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type === "back_forward") {
+          sessionStorage.removeItem(k);
+          return;
+        }
+        sessionStorage.removeItem(k);
+        window.__SUN_CURTAIN__ = JSON.parse(raw);
+        if (window.__SUN_CURTAIN__ && window.__SUN_CURTAIN__.swatch) {
+          document.documentElement.style.setProperty("--curtain-bg", window.__SUN_CURTAIN__.swatch);
+        }
+        document.documentElement.classList.add("has-curtain-pending");
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Echo</title>
+  <meta name="description" content="The Echo：将人工智能与传统书信结合的纪念服务与产品原型。">
+  <link rel="stylesheet" href="../css/styles.css?v=caserestore1">
+  <link rel="icon" href="../favicon.ico?v=avatar1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=avatar1">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png?v=avatar1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="孙浩燃 SUN Haoran">
+  <meta property="og:title" content="The Echo · 孙浩燃 SUN Haoran">
+  <meta property="og:description" content="The Echo：将人工智能与传统书信结合的纪念服务与产品原型。">
+  <meta property="og:url" content="https://itsRonnn.github.io/work/the-echo.html">
+  <meta property="og:image" content="https://itsRonnn.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="孙浩燃的黑白线条头像">
+  <meta name="twitter:card" content="summary">
+  <meta itemprop="image" content="https://itsRonnn.github.io/og-image.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html"><span class="lang-zh">孙浩燃<small>SUN Haoran</small></span><span class="lang-en">SUN Haoran</span></a>
+    <nav class="nav-row" aria-label="Primary">
+      <a href="../index.html#work" aria-current="page"><span class="lang-zh">作品</span><span class="lang-en">Work</span></a>
+      <a href="../about.html"><span class="lang-zh">关于</span><span class="lang-en">About</span></a>
+      <a href="../archive.html"><span class="lang-zh">更多</span><span class="lang-en">More</span></a>
+      <a href="../contact.html"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="切换为深色主题"></button>
+      <button type="button" class="lang-toggle" data-lang-toggle aria-pressed="false">EN</button>
+    </nav>
+  </div>
+</header>
+<main>
+<article class="case-hero">
+  <header class="case-title">
+    <h1>The Echo</h1>
+    <p class="case-sub"><span class="lang-zh">跨越告别的心灵联结</span><span class="lang-en">Hearts Connected Beyond Farewell</span></p>
+  </header>
+<section class="folio-band wrap-wide" data-folio="{&quot;pages&quot;: [{&quot;src&quot;: &quot;../images/pages/p14.webp&quot;, &quot;alt&quot;: &quot;The Echo · Cover (portfolio p.14)&quot;, &quot;label_zh&quot;: &quot;封面&quot;, &quot;label_en&quot;: &quot;Cover&quot;, &quot;section&quot;: &quot;cover&quot;, &quot;page&quot;: 14}, {&quot;src&quot;: &quot;../images/pages/p15.webp&quot;, &quot;alt&quot;: &quot;The Echo · Background &amp; Preliminary Research (portfolio p.15)&quot;, &quot;label_zh&quot;: &quot;背景与初步调研&quot;, &quot;label_en&quot;: &quot;Background &amp; Preliminary Research&quot;, &quot;section&quot;: &quot;background&quot;, &quot;page&quot;: 15}, {&quot;src&quot;: &quot;../images/pages/p16.webp&quot;, &quot;alt&quot;: &quot;The Echo · Preliminary Ideas &amp; Insights (portfolio p.16)&quot;, &quot;label_zh&quot;: &quot;初步想法与洞察&quot;, &quot;label_en&quot;: &quot;Preliminary Ideas &amp; Insights&quot;, &quot;section&quot;: &quot;ideas&quot;, &quot;page&quot;: 16}, {&quot;src&quot;: &quot;../images/pages/p17.webp&quot;, &quot;alt&quot;: &quot;The Echo · Who Is This For? (portfolio p.17)&quot;, &quot;label_zh&quot;: &quot;为谁而设计？&quot;, &quot;label_en&quot;: &quot;Who Is This For?&quot;, &quot;section&quot;: &quot;who&quot;, &quot;page&quot;: 17}, {&quot;src&quot;: &quot;../images/pages/p18.webp&quot;, &quot;alt&quot;: &quot;The Echo · Model Production Process &amp; Prototype Testing (portfolio p.18)&quot;, &quot;label_zh&quot;: &quot;模型制作与原型测试&quot;, &quot;label_en&quot;: &quot;Model Production Process &amp; Prototype Testing&quot;, &quot;section&quot;: &quot;model&quot;, &quot;page&quot;: 18}, {&quot;src&quot;: &quot;../images/pages/p19.webp&quot;, &quot;alt&quot;: &quot;The Echo · UI Design (portfolio p.19)&quot;, &quot;label_zh&quot;: &quot;界面设计&quot;, &quot;label_en&quot;: &quot;UI Design&quot;, &quot;section&quot;: &quot;ui&quot;, &quot;page&quot;: 19}]}" tabindex="0">
+  <div class="folio-stage-wrap">
+  <a class="folio-project-nav folio-project-nav--prev" href="meridian-flow.html" aria-label="Previous project: Meridian Flow"><svg class="folio-project-nav__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M30.5 8.5 L15.5 24 L30.5 39.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="folio-stage" data-tilt>
+    <div class="folio-3d">
+      <div class="folio-mat back" aria-hidden="true"></div>
+      <div class="folio-mat mid" aria-hidden="true"></div>
+      <div class="folio-frame">
+        <img class="folio-page" src="../images/pages/p14.webp" alt="The Echo · Cover (portfolio p.14)" width="2000" height="708">
+      </div>
+    </div>
+  </div>
+  <a class="folio-project-nav folio-project-nav--next" href="ecosculpt-bot.html" aria-label="Next project: EcoSculpt Bot"><svg class="folio-project-nav__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M17.5 8.5 L32.5 24 L17.5 39.5" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+
+
+
+  <div class="folio-controls">
+    <button type="button" data-folio-prev><span class="lang-zh">上一页</span><span class="lang-en">Prev</span></button>
+    <span class="folio-count" data-folio-count>1 / 6</span>
+    <button type="button" data-folio-next><span class="lang-zh">下一页</span><span class="lang-en">Next</span></button>
+  </div>
+  <p class="folio-label" data-folio-label><span class="lang-zh">封面</span><span class="lang-en">Cover</span></p>
+  <nav class="folio-sections" aria-label="Portfolio sections">
+    <button type="button" data-folio-jump="0" class="is-on"><span class="lang-zh">封面</span><span class="lang-en">Cover</span></button><button type="button" data-folio-jump="1"><span class="lang-zh">背景与初步调研</span><span class="lang-en">Background &amp; Preliminary Research</span></button><button type="button" data-folio-jump="2"><span class="lang-zh">初步想法与洞察</span><span class="lang-en">Preliminary Ideas &amp; Insights</span></button><button type="button" data-folio-jump="3"><span class="lang-zh">为谁而设计？</span><span class="lang-en">Who Is This For?</span></button><button type="button" data-folio-jump="4"><span class="lang-zh">模型制作与原型测试</span><span class="lang-en">Model Production Process &amp; Prototype Testing</span></button><button type="button" data-folio-jump="5"><span class="lang-zh">界面设计</span><span class="lang-en">UI Design</span></button>
+  </nav>
+</section>
+</article>
+
+<div class="case-layout">
+<section class="case-intro">
+    <div class="case-about">
+      <p class="project-tags">
+        <span class="project-tag"><span class="lang-zh">服务、交互与产品原型</span><span class="lang-en">Service, Interaction &amp; Prototype</span></span>
+      </p>
+      <p class="case-label"><span class="lang-zh">概述</span><span class="lang-en">About</span></p>
+      <div class="case-about-body">
+        <p class="lang-zh">「The Echo」源于殡葬行业对人文关怀与文化传承的关注。我把人工智能与传统书信往来结合起来，让在世亲人可以收到学习逝者笔迹与表达方式的个性化回信，以寻求慰藉和持续的情感连接。边界先说清：只使用家人主动提供的逝者文字，生成内容明确标注由人工智能生成，不冒充逝者本人。</p>
+        <p class="lang-en">“The Echo” comes from the funeral industry’s focus on humanistic care and cultural heritage. I combine AI with traditional letter exchange so the bereaved can receive personalized replies that learn a late loved one’s handwriting and manner of expression, seeking comfort and an ongoing emotional bond. Boundaries first: only writing the family actively provides is used; generated content is clearly labeled as AI-made and does not impersonate the deceased.</p>
+      </div>
+    </div>
+    <dl class="case-meta">
+      <div class="case-meta-item">
+        <dt><span class="lang-zh">类型</span><span class="lang-en">Type</span></dt>
+        <dd><span class="lang-zh">服务、交互与产品原型</span><span class="lang-en">Service, interaction, and product prototype</span></dd>
+      </div>
+      <div class="case-meta-item">
+        <dt><span class="lang-zh">影像</span><span class="lang-en">Video</span></dt>
+        <dd><a href="https://youtu.be/Xmm5B4o7EIA">youtu.be/Xmm5B4o7EIA</a></dd>
+      </div>
+    </dl>
+  </section>
+<div class="case-main">
+<section class="case-spreads" aria-label="Project pages">
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p14.webp" alt="The Echo · Cover (portfolio p.14)" width="2000" height="708" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p15.webp" alt="The Echo · Background & Preliminary Research (portfolio p.15)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p16.webp" alt="The Echo · Preliminary Ideas & Insights (portfolio p.16)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p17.webp" alt="The Echo · Who Is This For? (portfolio p.17)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p18.webp" alt="The Echo · Model Production Process & Prototype Testing (portfolio p.18)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+  <figure class="case-spread">
+    <div class="case-spread-media">
+      <img src="../images/pages/p19.webp" alt="The Echo · UI Design (portfolio p.19)" width="2000" height="708" loading="lazy" decoding="async">
+    </div>
+  </figure>
+</section>
+<section class="case-body">
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">问题与约束</span><span class="lang-en">Problem and constraints</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">现代告别仪式被不断简化后，传统纪念方式偏单向、静态；而「赛博纪念」一类的数字方案又缺少可触摸的媒介，在看重家族传承与实体仪式的文化语境里，显得不够庄重、也不够有温度。研究对比了旧照片、数字人纪念，以及焚香、纸钱等传统互动，并参考清明期间的纪念方式数据：全国现场祭扫 6,300 万人次，选择线上纪念的有 658 万人；在 186,800 宗墓葬中，海葬、树葬等生态葬约占 5.53%。</p>
+<p class="lang-en">As modern farewell rituals keep being simplified, traditional remembrance tends to be one-way and static; “cyber memorial” digital approaches lack a tangible medium and can feel neither solemn nor warm in a culture that values family heritage and physical ceremony. Research compared old photographs, digital-human memorials, and traditional interactions such as incense and paper offerings, and referenced Qingming memorial figures: 63 million in-person grave visits nationwide, 6.58 million choosing online remembrance; among 186,800 burials, eco-friendly practices such as sea and tree burial accounted for about 5.53%.</p>
+  </div>
+</div>
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">关键取舍</span><span class="lang-en">Key decisions</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">我比较了四个方向：与逝者对话、降低「赛博祭祀」的荒谬感、生态可降解的祭祀林，以及「先人来信」。用 SWOT 排序后，选用「先人来信 / Letters from Ancestors」：用逝者留下的文字分析其表达习惯，再以可触摸的书信回应在世亲人的倾诉。选定路径拆成三个终端：输入端是安静的倾诉与拾音装置；处理端把语音转为文字，并用人工智能生成回信；输出端是把生成文本写成手写信件的书写装置，完成从数字到实体的闭环。语音转写的接入多次失败后，我把重点转到角色与回复逻辑：比较单智能体与多智能体，前者容易变成模糊的「长者」角色，后者需要更清楚的角色定义与条件切换。</p>
+<p class="lang-en">I compared four directions: dialogue with the deceased, reducing the absurdity of “cyber ritual,” an eco-degradable memorial forest, and “Letters from Ancestors.” After a SWOT ranking, I chose Letters from Ancestors: analyze expression habits from writing the deceased left behind, then answer the living through a tangible letter. The path splits into three terminals: an input end for quiet confiding and sound capture; a processing end that turns speech into text and generates a reply with AI; and an output end that writes the text as a handwriting letter, closing the loop from digital to physical. After repeated failures integrating speech-to-text, I shifted focus to character and reply logic: comparing a single agent, which easily becomes a fuzzy “elder” role, with multi-agent setups that need clearer role definitions and conditional switching.</p>
+  </div>
+</div>
+<div class="case-section">
+  <p class="case-label"><span class="lang-zh">结果与边界</span><span class="lang-en">Outcomes and bounds</span></p>
+  <div class="case-section-body">
+<p class="lang-zh">最后完成了可运行的样机、结构拆解与应用界面，并有演示视频。回信不是逝者写的，这一点始终说清；它留下的，是一封可以拿在手里的信，和一次没有被打断的倾诉。</p>
+<p class="lang-en">In the end I finished a working prototype, structural breakdown, and app interface, with a demo video. The reply is not written by the deceased—that is always made clear; what remains is a letter you can hold, and a confession that was not cut short.</p>
+  </div>
+</div>
+</section>
+</div>
+<aside class="case-thumbs" data-case-thumbs aria-label="Project thumbnails"></aside>
+</div>
+
+<nav class="case-next">
+  <p class="case-next-label"><span class="lang-zh">下一个项目</span><span class="lang-en">Next project</span></p>
+  <a class="case-next-link" href="ecosculpt-bot.html" style="--next-swatch: #3d7a52">EcoSculpt Bot</a>
+</nav>
+</main>
+<footer class="site-footer site-footer-bar">
+  <div class="wrap footer-bar-inner">
+    <p class="footer-copy">sunhaoran © 2026</p>
+    <button type="button" class="footer-topbtn" data-back-to-top>
+      <span class="lang-zh">回到顶部 ↑</span>
+      <span class="lang-en">Back to top ↑</span>
+    </button>
+  </div>
+</footer>
+<script src="../js/main.js?v=theme10"></script>
+<script src="../js/page-transition.js?v=curtain2"></script>
+</body>
+</html>
