@@ -273,9 +273,36 @@
     root.classList.remove("is-autoplay");
   }
 
+  function sizeMobile(w, h) {
+    // Phone: 92vw cover at ~16:10, grouped with dots + caption and centered by CSS.
+    const main = root.querySelector("[data-cases-main]");
+    const caption = root.querySelector("[data-cases-caption]");
+    const captionH = caption ? caption.offsetHeight : 150;
+    const reserve = captionH + 12 + 24 + 20 + 24;
+    let cw = w * 0.92;
+    let ch = cw * 10 / 16;
+    const maxCh = (h - reserve) / 1.55;
+    if (ch > maxCh) {
+      ch = Math.max(120, maxCh);
+      cw = ch * 16 / 10;
+    }
+    state.cw = cw;
+    state.ch = ch;
+    root.style.setProperty("--cs-cw", cw + "px");
+    root.style.setProperty("--cs-ch", ch + "px");
+    cards.forEach(function (card) {
+      card.style.top = "66%";
+    });
+    if (main) main.style.marginTop = "";
+  }
+
   function size() {
     const w = root.clientWidth;
     const h = root.clientHeight;
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      sizeMobile(w, h);
+      return;
+    }
     const deckRect = root.getBoundingClientRect();
     const toc = root.querySelector("[data-cases-toc]");
     const main = root.querySelector("[data-cases-main]");
@@ -500,23 +527,49 @@
       drag = null;
       return;
     }
-    drag = { id: ev.pointerId, y: ev.clientY, t: state.target, moved: false };
+    drag = {
+      id: ev.pointerId,
+      x: ev.clientX,
+      y: ev.clientY,
+      t: state.target,
+      moved: false,
+      touch: ev.pointerType === "touch",
+      axis: ""
+    };
   }
   function onMove(ev) {
     if (!drag || drag.id !== ev.pointerId) return;
     const dy = drag.y - ev.clientY;
-    if (!drag.moved && Math.abs(dy) > 6) {
-      drag.moved = true;
-      stopAutoLoop(true);
-      try { root.setPointerCapture(ev.pointerId); } catch (e) {}
+    const dx = drag.x - ev.clientX;
+    if (!drag.moved) {
+      if (drag.touch && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+        drag.axis = "x";
+      } else if (Math.abs(dy) > 6) {
+        drag.axis = "y";
+      }
+      if (drag.axis) {
+        drag.moved = true;
+        stopAutoLoop(true);
+        try { root.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
     }
-    if (drag.moved) state.target = drag.t + dy / (state.ch * 0.42);
+    if (!drag.moved) return;
+    if (drag.axis === "x") {
+      state.target = drag.t + dx / (state.cw * 0.6);
+    } else {
+      state.target = drag.t + dy / (state.ch * (drag.touch ? 0.9 : 0.42));
+    }
   }
   function onUp(ev) {
     if (!drag || drag.id !== ev.pointerId) return;
     if (drag.moved) {
       stopAutoLoop(true);
-      state.target = Math.round(state.target);
+      const d = state.target - drag.t;
+      if (drag.touch && Math.abs(d) > 0.15 && Math.abs(d) < 1) {
+        state.target = Math.round(drag.t) + (d > 0 ? 1 : -1);
+      } else {
+        state.target = Math.round(state.target);
+      }
       // Only cancel the accidental link-navigation after a drag — never swallow dot clicks.
       root.addEventListener("click", function stop(e) {
         if (e.target && e.target.closest && e.target.closest("[data-cases-card]")) {

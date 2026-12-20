@@ -3983,6 +3983,215 @@ html[data-theme="dark"] .more-card:focus-visible .more-spill {
     font-size: 0.7rem;
   }
 }
+
+/* ========== Phone (≤768px) ========== */
+@media (max-width: 768px) {
+  /* Site-wide tap targets */
+  .header-inner { gap: 0.4rem; }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .nav-row { gap: 0; }
+  .nav-row a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 0.15rem;
+  }
+  .theme-toggle,
+  .lang-toggle {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    margin-left: 0.15rem;
+  }
+  .footer-topbtn,
+  .contact-stage-topbtn {
+    min-height: 40px;
+    padding: 0 0.5rem;
+    margin-right: -0.5rem;
+  }
+
+  /* Home deck: dots + cover + caption as one centered group */
+  html:has(.cases-deck) .cases-deck {
+    height: calc(100svh - 56px - env(safe-area-inset-top, 0px));
+    min-height: 520px;
+  }
+  .cases-deck-index {
+    top: 0.9rem;
+    left: 1rem;
+  }
+  .cases-deck-index-num { font-size: 2.6rem; }
+  .cases-deck-toc {
+    top: 0.55rem;
+    left: auto;
+    right: 0.5rem;
+    width: auto;
+    transform: none;
+  }
+  .cases-deck-toc-label,
+  .cases-deck-toc-name { display: none; }
+  .cases-deck-toc-list {
+    flex-direction: row;
+    gap: 0;
+  }
+  .cases-deck-toc-item {
+    justify-content: center;
+    gap: 0;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    font-size: 0.8rem;
+  }
+  .cases-deck-toc-num { min-width: 0; }
+  .cases-deck-toc-item.is-active .cases-deck-toc-num::before { content: none; }
+  .cases-deck-toc-item.is-active .cases-deck-toc-num {
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+    text-decoration-thickness: 1.5px;
+  }
+  .cases-deck-core {
+    justify-content: center;
+    padding: 64px 0 20px;
+  }
+  .cases-deck-main { margin-top: 0 !important; }
+  .cases-deck-stage {
+    touch-action: none;
+    margin-bottom: 0;
+  }
+  .cases-deck-caption-slot {
+    flex: 0 0 auto;
+    margin-top: 20px;
+  }
+  .cases-card-in img {
+    object-fit: cover;
+    object-position: center;
+  }
+  .cases-deck-dots { gap: 0; }
+  .cases-deck-dot {
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    padding: 14px;
+    border-radius: 0;
+    background-clip: content-box !important;
+  }
+  .cases-deck-dot.is-active {
+    padding: 12px;
+    transform: none;
+    box-shadow: none;
+  }
+  .cases-deck-caption { width: calc(100% - 32px); }
+  .cases-deck-brief { min-height: 0; }
+
+  /* About / Contact body */
+  .about-grid { padding-top: 1.5rem; }
+  .about-photos {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 0.6rem;
+  }
+  .about-photos .workshop img { aspect-ratio: 3/4; }
+  .about-photos figcaption { font-size: 0.7rem; }
+  .about-body h1 { font-size: 2rem; margin-bottom: 0.75rem; }
+  .about-body,
+  .about-body p,
+  .about-body li,
+  .resume-list li {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .job h3 { font-size: 0.97rem; line-height: 1.45; }
+  .job .when { font-size: 0.82rem; }
+  .resume-list li { grid-template-columns: 5.4rem 1fr; gap: 0.6rem; }
+  .awards-more { padding-left: calc(5.4rem + 0.6rem); }
+  .contact-intent { font-size: 0.94rem; line-height: 1.5; }
+  .contact-block p { font-size: 0.94rem; line-height: 1.6; }
+
+  /* Project pages */
+  .case-title h1 { overflow-wrap: anywhere; }
+  .case-hero .folio-band { margin: 1.6rem auto 2.4rem; }
+  .case-hero .folio-stage-wrap { display: block; }
+  .case-hero .folio-stage-wrap .folio-stage { padding: 0.4rem 0 0.8rem; }
+  .folio-project-nav {
+    position: absolute;
+    top: calc(50% - 0.2rem);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.16);
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+  .folio-project-nav:hover { transform: translateY(-50%); }
+  .folio-project-nav--prev { left: 6px; }
+  .folio-project-nav--next { right: 6px; }
+  .folio-project-nav__icon {
+    width: 1rem;
+    height: 1rem;
+  }
+  .case-hero .folio-controls { margin-top: 0.6rem; }
+  .folio-sections {
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .folio-sections button {
+    min-height: 40px;
+    padding: 0 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  .folio-sections button.is-on {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .case-section {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+  .case-section-body { max-width: none; }
+  .case-section-body p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .case-next { padding: 4rem 1rem 4.5rem; }
+
+  /* More card: copy on top, tall door below, decorations along the bottom */
+  .more-scene { aspect-ratio: 4 / 5; }
+  .more-scene__intro {
+    left: 6%;
+    right: 6%;
+    top: 7%;
+    width: auto;
+    transform: none;
+  }
+  .more-scene__lead { font-size: 1.5rem; }
+  .more-scene__hint { font-size: 0.78rem; }
+  .more-doorway {
+    right: 9%;
+    top: 42%;
+    width: 42%;
+    height: 50%;
+  }
+  .more-deco {
+    top: auto;
+    bottom: 0;
+    height: auto;
+  }
+  .more-deco svg { height: auto; }
+  .more-deco__bauble--late { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .more-door,
   .more-spill,
