@@ -49,22 +49,61 @@
 
 :root {
   --serif: "Fraunces", "Noto Serif CJK SC", serif;
-  --mono: ui-monospace, "SF Mono", Menlo, "Noto Sans CJK SC", monospace;
+  --sans: "Fraunces", "Noto Sans CJK SC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans CJK SC", monospace;
   --mono-size: 0.8125rem;
 }
 
-/* SUN Haoran */
+/* Emails, brand & Latin UI marks → Fraunces serif stack */
 .logo small,
-.logo .lang-en {
+.logo .lang-en,
+.hero-name-en,
+.lang-toggle,
+.contact-stage-email,
+.contact-block a[href^="mailto:"],
+.contact-block .tag,
+.footer-copy,
+.contact-stage-copy,
+.more-scene__eyebrow,
+.more-door__brand,
+.more-door__push {
   font-family: var(--serif);
 }
+.contact-stage-email {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.contact-block a[href^="mailto:"] {
+  font-weight: 500;
+}
 
-/* Dates, indices, counters */
+/* Heading hierarchy → serif across About & Case pages */
+.about-body h2,
+.about-body h3,
+.job h3,
+.case-label,
+.case-meta-item dt,
+.prose h2,
+.prose h3 {
+  font-family: var(--serif);
+}
+.about-body h2,
+.about-body h3,
+.job h3 {
+  font-weight: 600;
+}
+.case-label,
+.case-meta-item dt {
+  font-weight: 500;
+}
+
+/* Dates, years, indices, counters → mono */
+time,
 .cases-deck-index-total,
 .cases-deck-toc-num,
 .folio-count,
 .contact-stage-index,
-.resume-list time {
+.page-curtain__num {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
@@ -72,6 +111,14 @@
 .resume-list time,
 .folio-count {
   font-size: var(--mono-size);
+}
+.job .when time {
+  font-size: 0.92em;
+}
+.footer-copy time,
+.contact-stage-copy time,
+.more-card__tags time {
+  font-size: 0.95em;
 }
 .cases-deck-index-total,
 .cases-deck-toc-num,

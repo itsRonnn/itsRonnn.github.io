@@ -1,6 +1,6 @@
 (function () {
   const STORAGE_KEY = "sunhaoran-splash";
-  const FONT_NAME = '"Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif';
+  const FONT_NAME = '"Fraunces", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif';
   function isDarkTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark";
   }
@@ -1890,7 +1890,10 @@
       return Promise.resolve();
     }
     return Promise.race([
-      document.fonts.load("700 6rem " + FONT_NAME),
+      Promise.all([
+        document.fonts.load('700 6rem "Fraunces"'),
+        document.fonts.load("700 6rem " + FONT_NAME)
+      ]),
       new Promise(function (resolve) { window.setTimeout(resolve, FONT_WAIT); })
     ]);
   }
