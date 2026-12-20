@@ -91,6 +91,105 @@
     });
   }
 
+  let titleChars = [];
+  let charSprings = [];
+  let titleDeformActive = false;
+  let lastRollVel = 0;
+
+  function renderTitleChars(text) {
+    if (!titleEl) return;
+    const raw = String(text || "");
+    titleEl.setAttribute("aria-label", raw);
+    titleEl.textContent = "";
+    titleChars = [];
+    const carryPos = charSprings.length ? charSprings[0].pos * 0.65 : 0;
+    const carryVel = charSprings.length ? charSprings[0].vel * 0.65 : 0;
+    charSprings = [];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw.charAt(i);
+      if (ch === " ") {
+        const sp = document.createElement("span");
+        sp.className = "cases-title-space";
+        sp.setAttribute("aria-hidden", "true");
+        sp.textContent = " ";
+        frag.appendChild(sp);
+      } else {
+        const span = document.createElement("span");
+        span.className = "cases-title-char";
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = ch;
+        frag.appendChild(span);
+        titleChars.push(span);
+        charSprings.push({ pos: carryPos, vel: carryVel });
+      }
+    }
+    titleEl.appendChild(frag);
+    if (Math.abs(carryPos) > 0.002 || Math.abs(carryVel) > 0.002) {
+      titleDeformActive = true;
+    }
+  }
+
+  function clearTitleDeform() {
+    if (!titleDeformActive) return;
+    for (let i = 0; i < titleChars.length; i++) {
+      titleChars[i].style.transform = "";
+      if (charSprings[i]) {
+        charSprings[i].pos = 0;
+        charSprings[i].vel = 0;
+      }
+    }
+    lastRollVel = 0;
+    titleDeformActive = false;
+  }
+
+  function updateTitleDeform(dt, rollDelta, inAuto) {
+    if (!titleChars.length) return;
+    if (reduced()) {
+      clearTitleDeform();
+      return;
+    }
+    const rawVel = dt > 0 && !inAuto ? rollDelta / dt : 0;
+    lastRollVel = damp(lastRollVel, rawVel, 0.35, dt);
+    const target = Math.max(-1, Math.min(1, lastRollVel / 4.2));
+
+    if (!titleDeformActive && Math.abs(target) < 0.008) return;
+    titleDeformActive = true;
+
+    const isMobile = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+    const maxSkew = isMobile ? 2.2 : 4.5;
+    const maxStretch = isMobile ? 0.022 : 0.045;
+    const maxSqueeze = isMobile ? 0.01 : 0.02;
+    const maxLift = isMobile ? 0.9 : 1.8;
+
+    let anyMoving = Math.abs(target) >= 0.008;
+    for (let i = 0; i < titleChars.length; i++) {
+      const s = charSprings[i];
+      if (!s) continue;
+      // Plan A: k=240, c=21 (zeta ~0.68) with subtle per-letter phase offset (20-35ms feel).
+      const k = 240 - (i % 5) * 10;
+      const c = 21;
+      const a = (target - s.pos) * k - s.vel * c;
+      s.vel += a * dt;
+      s.pos += s.vel * dt;
+      if (Math.abs(s.pos) > 0.008 || Math.abs(s.vel) > 0.015) {
+        anyMoving = true;
+      }
+      const p = s.pos;
+      const mag = Math.min(1.15, Math.abs(p));
+      const skew = (-p * maxSkew).toFixed(2);
+      const sy = (1 + mag * maxStretch).toFixed(4);
+      const sx = (1 - mag * maxSqueeze).toFixed(4);
+      const ty = (-p * maxLift * (0.78 + (i % 3) * 0.11)).toFixed(2);
+      titleChars[i].style.transform =
+        "translate3d(0," + ty + "px,0) skewX(" + skew + "deg) scale(" + sx + "," + sy + ")";
+    }
+
+    if (!anyMoving) {
+      clearTitleDeform();
+    }
+  }
+
   function syncMeta(front) {
     const card = cards[front];
     if (!card) return;
@@ -99,7 +198,7 @@
         '<span class="cases-deck-index-num">' + pad2(front + 1) + "</span>" +
         '<span class="cases-deck-index-total">/' + pad2(n) + "</span>";
     }
-    if (titleEl) titleEl.textContent = card.getAttribute("data-title") || "";
+    if (titleEl) renderTitleChars(card.getAttribute("data-title") || "");
     if (kickerEl) {
       kickerEl.innerHTML =
         '<span class="lang-zh">' + (card.getAttribute("data-kicker-zh") || "") + "</span>" +
@@ -114,6 +213,15 @@
       briefEl.innerHTML =
         '<span class="lang-zh">' + (card.getAttribute("data-brief-zh") || "") + "</span>" +
         '<span class="lang-en">' + (card.getAttribute("data-brief-en") || "") + "</span>";
+    }
+    const swatch = card.getAttribute("data-swatch") || "";
+    if (swatch) {
+      document.documentElement.setAttribute("data-active-swatch", swatch);
+      try {
+        window.dispatchEvent(new CustomEvent("sunhaoran:active-project", {
+          detail: { index: front, swatch: swatch }
+        }));
+      } catch (e) {}
     }
     dots.forEach(function (dot, idx) {
       dot.classList.toggle("is-active", idx === front);
@@ -492,6 +600,8 @@
       state.tiltX !== prevTiltX ||
       state.tiltY !== prevTiltY;
     if (dirty) place();
+
+    updateTitleDeform(dt, state.roll - prevRoll, inAuto);
   }
 
   function go(delta) {
@@ -597,11 +707,96 @@
   });
   root.setAttribute("tabindex", "0");
 
+  const tocEl = root.querySelector("[data-cases-toc]");
+  const tocListEl = tocEl ? tocEl.querySelector(".cases-deck-toc-list") : null;
+  let tocPreviewEl = null;
+  let tocPreviewImg = null;
+  let tocPreviewIdx = -1;
+
+  function canShowTocPreview() {
+    if (reduced()) return false;
+    if (!window.matchMedia) return false;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return false;
+    if (window.matchMedia("(max-width: 768px)").matches) return false;
+    return true;
+  }
+
+  function ensureTocPreview() {
+    if (tocPreviewEl) return;
+    tocPreviewEl = document.createElement("div");
+    tocPreviewEl.className = "cases-toc-preview";
+    tocPreviewEl.setAttribute("aria-hidden", "true");
+    tocPreviewImg = document.createElement("img");
+    tocPreviewImg.alt = "";
+    tocPreviewImg.decoding = "async";
+    tocPreviewEl.appendChild(tocPreviewImg);
+    root.appendChild(tocPreviewEl);
+  }
+
+  function hideTocPreview() {
+    tocPreviewIdx = -1;
+    if (tocPreviewEl) {
+      tocPreviewEl.classList.remove("is-visible");
+    }
+  }
+
+  function showTocPreview(item, idx) {
+    if (!canShowTocPreview() || !cards[idx]) {
+      hideTocPreview();
+      return;
+    }
+    const cur = ((Math.round(state.roll) % n) + n) % n;
+    if (idx === cur) {
+      hideTocPreview();
+      return;
+    }
+    const cardImg = cards[idx].querySelector("img");
+    const src = cardImg ? cardImg.getAttribute("src") : "";
+    if (!src) return;
+    ensureTocPreview();
+    if (tocPreviewIdx !== idx) {
+      tocPreviewImg.src = src;
+      tocPreviewIdx = idx;
+    }
+    const deckRect = root.getBoundingClientRect();
+    const listRect = (tocListEl || item).getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    const previewW = 136;
+    const previewH = Math.round(previewW * COVER_H / COVER_W);
+    const left = Math.min(
+      Math.max(12, listRect.right - deckRect.left + 14),
+      Math.max(12, deckRect.width - previewW - 12)
+    );
+    const rawTop = itemRect.top + itemRect.height / 2 - deckRect.top;
+    const top = Math.min(
+      Math.max(previewH / 2 + 12, rawTop),
+      Math.max(previewH / 2 + 12, deckRect.height - previewH / 2 - 12)
+    );
+    tocPreviewEl.style.left = left.toFixed(1) + "px";
+    tocPreviewEl.style.top = top.toFixed(1) + "px";
+    tocPreviewEl.classList.add("is-visible");
+  }
+
+  if (tocListEl) {
+    tocListEl.addEventListener("pointerleave", hideTocPreview);
+  }
+
   tocItems.forEach(function (item) {
+    const idx = parseInt(item.getAttribute("data-toc-index") || "0", 10);
+    item.addEventListener("pointerenter", function (ev) {
+      if (ev.pointerType !== "mouse") return;
+      showTocPreview(item, idx);
+    });
+    item.addEventListener("pointerleave", function (ev) {
+      if (ev.pointerType !== "mouse") return;
+      if (!tocListEl || !tocListEl.contains(ev.relatedTarget)) {
+        hideTocPreview();
+      }
+    });
     item.addEventListener("click", function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
-      const idx = parseInt(item.getAttribute("data-toc-index") || "0", 10);
+      hideTocPreview();
       const cur = ((Math.round(state.roll) % n) + n) % n;
       /* Active TOC item → enter project (curtain); others only bring cover forward. */
       if (idx === cur && cards[idx] && window.SunhaoranCurtain && typeof window.SunhaoranCurtain.go === "function") {
@@ -617,6 +812,9 @@
       goTo(idx);
     });
   });
+
+  window.addEventListener("resize", hideTocPreview, { passive: true });
+  root.addEventListener("wheel", hideTocPreview, { passive: true });
 
   function setTiltFromEvent(card, ev) {
     if (reduced() || ev.pointerType !== "mouse") {

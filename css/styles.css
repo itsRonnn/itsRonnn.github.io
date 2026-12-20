@@ -4250,3 +4250,97 @@ html[data-theme="dark"] .more-card:focus-visible .more-spill {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Playful micro-interactions (v27):
+   1) Cursor particle trail (desktop fine pointer only)
+   2) TOC hover cover preview (desktop fine pointer only)
+   3) Scroll-velocity title letter deformation (desktop + gentler mobile)
+   All disabled under prefers-reduced-motion: reduce.
+   ========================================================================== */
+
+/* 1. Cursor particle trail overlay */
+.cursor-trail-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 900;
+  display: block;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-trail-canvas {
+    display: none !important;
+  }
+}
+
+/* 2. Homepage TOC hover cover preview (Plan A: fixed anchor, 136px stamp) */
+.cases-toc-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 26;
+  width: 136px;
+  aspect-ratio: 2000 / 707;
+  border-radius: 7px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: var(--media-well);
+  border: 1px solid color-mix(in srgb, var(--deck-ink) 14%, transparent);
+  box-shadow:
+    0 10px 24px -12px rgb(0 0 0 / 0.26),
+    0 2px 6px -2px rgb(0 0 0 / 0.12);
+  transform: translate3d(-6px, -50%, 0) scale(0.96);
+  transition:
+    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.18s;
+  will-change: transform, opacity;
+}
+.cases-toc-preview.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, -50%, 0) scale(1);
+  transition:
+    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+.cases-toc-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  .cases-toc-preview {
+    display: none !important;
+  }
+}
+
+/* 3. Scroll-velocity title letter deformation */
+.cases-title-char {
+  display: inline-block;
+  transform-origin: 50% 72%;
+  will-change: transform;
+}
+.cases-title-space {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-trail-canvas,
+  .cases-toc-preview {
+    display: none !important;
+  }
+  .cases-title-char {
+    transform: none !important;
+    will-change: auto;
+  }
+}

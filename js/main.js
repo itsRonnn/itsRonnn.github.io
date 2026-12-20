@@ -914,6 +914,218 @@
     window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
   });
 
+  function initCursorTrail() {
+    if (reduceMotion()) return;
+    var finePtr = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!finePtr || !finePtr.matches) return;
+
+    var NEON_SWATCHES = ["#39FF14", "#FF2E9A", "#00F0FF", "#FFA000"];
+    var PROJECT_SWATCHES = ["#6fbf3a", "#8a8a8a", "#c4a265", "#3d7a52", "#2f5f8a"];
+    var PAGE_SWATCHES = {
+      "win.html": "#6fbf3a",
+      "meridian-flow.html": "#8a8a8a",
+      "the-echo.html": "#c4a265",
+      "ecosculpt-bot.html": "#3d7a52",
+      "jingwei.html": "#2f5f8a"
+    };
+
+    var activeSwatch = "";
+    function detectSwatch() {
+      var fromAttr = root.getAttribute("data-active-swatch");
+      if (fromAttr) {
+        activeSwatch = fromAttr;
+        return;
+      }
+      var frontCard = document.querySelector(".cases-card.is-front[data-swatch]");
+      if (frontCard) {
+        activeSwatch = frontCard.getAttribute("data-swatch") || "";
+        return;
+      }
+      var path = (location.pathname || "").split("/").pop() || "";
+      if (PAGE_SWATCHES[path]) {
+        activeSwatch = PAGE_SWATCHES[path];
+      }
+    }
+    detectSwatch();
+
+    window.addEventListener("sunhaoran:active-project", function (ev) {
+      if (ev && ev.detail && ev.detail.swatch) {
+        activeSwatch = ev.detail.swatch;
+      }
+    });
+
+    var canvas = document.createElement("canvas");
+    canvas.className = "cursor-trail-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      canvas.remove();
+      return;
+    }
+
+    var dpr = 1;
+    var w = 0;
+    var h = 0;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+
+    var particles = [];
+    var MAX_PARTICLES = 18;
+    var MIN_DIST = 18;
+    var MIN_MS = 36;
+    var raf = 0;
+    var lastX = -9999;
+    var lastY = -9999;
+    var lastSpawn = 0;
+    var lastFrame = 0;
+    var colorIdx = 0;
+    var enabled = true;
+
+    function pickColor() {
+      colorIdx += 1;
+      if (activeSwatch) {
+        return Math.random() < 0.65
+          ? activeSwatch
+          : NEON_SWATCHES[Math.floor(Math.random() * NEON_SWATCHES.length)];
+      }
+      if (Math.random() < 0.65) {
+        return PROJECT_SWATCHES[colorIdx % PROJECT_SWATCHES.length];
+      }
+      return NEON_SWATCHES[Math.floor(Math.random() * NEON_SWATCHES.length)];
+    }
+
+    function clearAll() {
+      particles.length = 0;
+      if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      ctx.clearRect(0, 0, w, h);
+    }
+
+    function spawn(x, y, vx, vy) {
+      var count = Math.hypot(vx, vy) > 44 ? 2 : 1;
+      for (var i = 0; i < count; i++) {
+        if (particles.length >= MAX_PARTICLES) {
+          particles.shift();
+        }
+        var angle = Math.random() * Math.PI * 2;
+        var jitter = 0.25 + Math.random() * 0.65;
+        particles.push({
+          x: x + (Math.random() - 0.5) * 4,
+          y: y + (Math.random() - 0.5) * 4,
+          vx: vx * 0.03 + Math.cos(angle) * jitter * 8,
+          vy: vy * 0.03 + Math.sin(angle) * jitter * 8,
+          r: 1.5 + Math.random() * 1.1,
+          life: 0,
+          ttl: 0.34 + Math.random() * 0.14,
+          color: pickColor()
+        });
+      }
+      if (!raf) {
+        lastFrame = performance.now();
+        raf = window.requestAnimationFrame(loop);
+      }
+    }
+
+    function loop(now) {
+      raf = 0;
+      if (!enabled || reduceMotion() || document.hidden) {
+        clearAll();
+        return;
+      }
+      var dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+      lastFrame = now;
+
+      ctx.clearRect(0, 0, w, h);
+      var dark = currentTheme() === "dark";
+      var baseAlpha = dark ? 0.68 : 0.64;
+      var damping = Math.pow(0.03, dt);
+
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.life += dt;
+        if (p.life >= p.ttl) {
+          particles.splice(i, 1);
+          continue;
+        }
+        p.vx *= damping;
+        p.vy *= damping;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+
+        var t = p.life / p.ttl;
+        var fade = (1 - t) * (1 - t);
+        var radius = p.r * (0.3 + 0.7 * (1 - t));
+
+        ctx.globalAlpha = baseAlpha * fade;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (particles.length > 0) {
+        raf = window.requestAnimationFrame(loop);
+      }
+    }
+
+    window.addEventListener("pointermove", function (ev) {
+      if (!enabled || ev.pointerType !== "mouse" || reduceMotion()) return;
+      if (root.classList.contains("is-splash")) return;
+      var now = performance.now();
+      var x = ev.clientX;
+      var y = ev.clientY;
+      if (lastX < -9000) {
+        lastX = x;
+        lastY = y;
+        return;
+      }
+      var dx = x - lastX;
+      var dy = y - lastY;
+      var dist = Math.hypot(dx, dy);
+      if (dist < MIN_DIST || now - lastSpawn < MIN_MS) return;
+      lastX = x;
+      lastY = y;
+      lastSpawn = now;
+      spawn(x, y, dx, dy);
+    }, { passive: true });
+
+    window.addEventListener("pointerleave", function () {
+      lastX = -9999;
+      lastY = -9999;
+    });
+
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) clearAll();
+    });
+
+    var reduceMq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduceMq && typeof reduceMq.addEventListener === "function") {
+      reduceMq.addEventListener("change", function (ev) {
+        enabled = !ev.matches && finePtr.matches;
+        if (!enabled) clearAll();
+      });
+    }
+    if (typeof finePtr.addEventListener === "function") {
+      finePtr.addEventListener("change", function (ev) {
+        enabled = ev.matches && !reduceMotion();
+        if (!enabled) clearAll();
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     syncToggle();
     const header = document.querySelector(".site-header");
@@ -930,5 +1142,6 @@
     initFolio();
     initCaseThumbs();
     initPageLightbox();
+    initCursorTrail();
   });
 })();
