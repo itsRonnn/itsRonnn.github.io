@@ -1,0 +1,507 @@
+/* Contact page 3D pendulum ID badge — scoped strictly to contact.html */
+
+.contact-page-section {
+  width: min(980px, calc(100% - 48px));
+  margin-inline: auto;
+  padding: 3.5rem 0 5.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.contact-copy {
+  max-width: 34rem;
+  padding-top: 0.75rem;
+}
+
+.contact-copy h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin: 0 0 1rem;
+}
+
+/* Stage */
+.contact-badge-stage {
+  position: relative;
+  width: 100%;
+  min-height: 552px;
+  margin-top: -1.5rem;
+  padding-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  perspective: 1150px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Top ceiling/bar anchor */
+.badge-anchor {
+  position: relative;
+  z-index: 4;
+  width: 46px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3a3a3a 0%, #1c1c1c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .badge-anchor {
+  background: linear-gradient(180deg, #4f4f4f 0%, #262626 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 3px 10px rgba(0, 0, 0, 0.65);
+}
+
+.badge-anchor::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #b5b5b5;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.55);
+}
+
+/* Pendulum assembly pivots from anchor center */
+.badge-pendulum {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+  will-change: transform;
+  margin-top: -2px;
+}
+
+/* Black woven lanyard with neon-green pinstripe */
+.badge-lanyard {
+  position: relative;
+  width: 26px;
+  height: 92px;
+  background-color: #161616;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 44%,
+      #c8ff00 44%,
+      #c8ff00 56%,
+      transparent 56%,
+      transparent 100%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.055) 0 2px,
+      rgba(0, 0, 0, 0.16) 2px 4px
+    );
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 3px 0 4px rgba(0, 0, 0, 0.45),
+    inset -3px 0 4px rgba(0, 0, 0, 0.45),
+    0 8px 16px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+}
+
+/* Metal swivel clasp */
+.badge-clasp {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -3px;
+  margin-bottom: -14px;
+  pointer-events: none;
+}
+
+.badge-clasp__loop {
+  width: 30px;
+  height: 11px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #686868 0%, #d4d4d4 30%, #8f8f8f 55%, #e2e2e2 78%, #5e5e5e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.32);
+}
+
+.badge-clasp__body {
+  position: relative;
+  width: 18px;
+  height: 24px;
+  margin-top: -1px;
+  border-radius: 3px 3px 6px 6px;
+  background: linear-gradient(125deg, #e0e0e0 0%, #989898 46%, #d0d0d0 74%, #6a6a6a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 4px 8px rgba(0, 0, 0, 0.28);
+}
+
+.badge-clasp__body::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 35%, #f4f4f4 0%, #6f6f6f 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+/* 3D card wrapper */
+.badge-card-3d {
+  position: relative;
+  width: 272px;
+  height: 428px;
+  transform-style: preserve-3d;
+  transform-origin: 50% 0%;
+  will-change: transform;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.badge-card-3d.is-dragging {
+  cursor: grabbing;
+}
+
+.badge-card-3d:focus-visible .badge-face {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--accent),
+    0 24px 48px rgba(0, 0, 0, 0.18);
+}
+
+/* Shared card face */
+.badge-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.14),
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+html[data-theme="dark"] .badge-face {
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, 0.62),
+    0 6px 18px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Front face: receipt/payment-code inspired layout, actually WeChat QR */
+.badge-face--front {
+  background: #fbfbfa;
+  color: #141414;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+html[data-theme="dark"] .badge-face--front {
+  background: #f4f2ec;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Back face: dark matte charcoal for Instagram */
+.badge-face--back {
+  background: #161616;
+  color: #f2eee8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transform: rotateY(180deg);
+}
+
+/* Subtle specular glare layer driven by pointer/pendulum angle */
+.badge-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: inherit;
+  opacity: var(--glare-opacity, 0);
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 28%),
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.badge-face--back .badge-glare {
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 28%),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(200, 255, 0, 0.04) 40%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+/* Top receipt-code style green bar on front */
+.badge-top-accent {
+  height: 7px;
+  width: 100%;
+  flex-shrink: 0;
+  background: #6fbf3a;
+}
+
+.badge-face--back .badge-top-accent {
+  background: linear-gradient(90deg, #1f1f1f 0%, #c8ff00 50%, #1f1f1f 100%);
+  height: 4px;
+}
+
+/* Punch slot */
+.badge-slot-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+  flex-shrink: 0;
+}
+
+.badge-slot {
+  width: 44px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.badge-face--back .badge-slot {
+  background: #0b0b0b;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Card header: 孙浩燃 + SUN HAORAN in Fraunces */
+.badge-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 12px 20px 8px;
+  flex-shrink: 0;
+}
+
+.badge-name-group {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.badge-name-zh {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.badge-name-en {
+  font-family: var(--serif);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 2px;
+  opacity: 0.68;
+}
+
+.badge-meta-pill {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.15);
+  color: #4d4d4d;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.badge-face--back .badge-meta-pill {
+  border-color: rgba(242, 238, 232, 0.2);
+  color: #c8ff00;
+}
+
+/* Center QR area */
+.badge-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 20px 10px;
+  text-align: center;
+}
+
+.badge-qr-frame {
+  width: 174px;
+  height: 174px;
+  padding: 7px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-face--back .badge-qr-frame {
+  background: #202020;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+.badge-qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.badge-caption {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+.badge-handle {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #f2eee8;
+}
+
+.badge-handle-sub {
+  margin: 2px 0 0;
+  font-size: 0.6875rem;
+  color: #9e9890;
+}
+
+.badge-hint {
+  margin: 6px 0 0;
+  font-size: 0.6875rem;
+  color: #777777;
+  letter-spacing: 0.02em;
+}
+
+.badge-face--back .badge-hint {
+  color: #8b867e;
+}
+
+/* Bottom 5-project swatch bar */
+.badge-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 10px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.badge-swatch--win { background: #6fbf3a; }
+.badge-swatch--meridian { background: #8a8a8a; }
+.badge-swatch--echo { background: #c4a265; }
+.badge-swatch--ecosculpt { background: #3d7a52; }
+.badge-swatch--jingwei { background: #2f5f8a; }
+
+/* Stage caption under card for keyboard/touch discoverability */
+.badge-stage-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* Static flip fallback for prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .badge-pendulum,
+  .badge-card-3d,
+  .badge-glare {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .badge-card-3d.is-flipped {
+    transform: rotateY(180deg) !important;
+  }
+
+  .badge-glare {
+    display: none;
+  }
+}
+
+/* Responsive: tablet & mobile (<= 859px, tested at 390px) */
+@media (max-width: 859px) {
+  .contact-page-section {
+    width: min(100% - 32px, 600px);
+    padding: 2.5rem 0 4.5rem;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .contact-copy {
+    padding-top: 0;
+  }
+
+  .contact-badge-stage {
+    min-height: 490px;
+    margin-top: 0;
+    padding-top: 0.25rem;
+    padding-bottom: 1rem;
+    overflow: hidden;
+  }
+
+  .badge-lanyard {
+    height: 70px;
+    width: 24px;
+  }
+
+  .badge-card-3d {
+    width: 248px;
+    height: 390px;
+  }
+
+  .badge-header {
+    padding: 10px 16px 6px;
+  }
+
+  .badge-name-zh {
+    font-size: 1.125rem;
+  }
+
+  .badge-qr-frame {
+    width: 156px;
+    height: 156px;
+    padding: 6px;
+  }
+
+  .badge-caption,
+  .badge-handle {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+  }
+}

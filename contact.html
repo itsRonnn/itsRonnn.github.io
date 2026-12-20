@@ -18,6 +18,7 @@
   <meta name="description" content="联系孙浩燃：haoransun2026@163.com">
   <link rel="stylesheet" href="css/styles.css?v=ix1">
   <link rel="stylesheet" href="css/fonts.css?v=type3">
+  <link rel="stylesheet" href="css/contact-badge.css?v=badge1">
   <link rel="icon" href="favicon.ico?v=avatar1" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=avatar1">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=avatar1">
@@ -48,15 +49,123 @@
   </div>
 </header>
 <main>
-<section class="wrap" style="padding:4rem 0 6rem;max-width:40rem">
-  <h1 style="font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);margin:0 0 1rem"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></h1>
-  <p class="contact-intent">
-    <span class="lang-zh">正在寻找交互设计与产品经理方向的实习机会，2028 年 2 月毕业。</span>
-    <span class="lang-en">Looking for internship opportunities in interaction design and product management. Graduating February 2028.</span>
-  </p>
-  <div class="contact-block">
-    <p><span class="tag">Email</span><br><a href="mailto:haoransun2026@163.com">haoransun2026@163.com</a></p>
-    <p><span class="tag"><span class="lang-zh">现居</span><span class="lang-en">Based in</span></span><br><span class="lang-zh">香港</span><span class="lang-en">Hong Kong</span></p>
+<section class="contact-page-section">
+  <div class="contact-copy">
+    <h1><span class="lang-zh">联系</span><span class="lang-en">Contact</span></h1>
+    <p class="contact-intent">
+      <span class="lang-zh">正在寻找交互设计与产品经理方向的实习机会，2028 年 2 月毕业。</span>
+      <span class="lang-en">Looking for internship opportunities in interaction design and product management. Graduating February 2028.</span>
+    </p>
+    <div class="contact-block">
+      <p><span class="tag">Email</span><br><a href="mailto:haoransun2026@163.com">haoransun2026@163.com</a></p>
+      <p><span class="tag"><span class="lang-zh">现居</span><span class="lang-en">Based in</span></span><br><span class="lang-zh">香港</span><span class="lang-en">Hong Kong</span></p>
+    </div>
+  </div>
+
+  <div class="contact-badge-stage" id="contact-badge-stage">
+    <div class="badge-anchor" aria-hidden="true"></div>
+    <div class="badge-pendulum" id="badge-pendulum">
+      <div class="badge-lanyard" aria-hidden="true"></div>
+      <div class="badge-clasp" aria-hidden="true">
+        <div class="badge-clasp__loop"></div>
+        <div class="badge-clasp__body"></div>
+      </div>
+      <div
+        class="badge-card-3d"
+        id="badge-card-3d"
+        role="button"
+        tabindex="0"
+        aria-pressed="false"
+        aria-label="孙浩燃工牌：点击或甩动翻面切换微信与 Instagram 二维码"
+      >
+        <!-- Front: WeChat QR in receipt-code inspired layout -->
+        <div class="badge-face badge-face--front">
+          <div class="badge-glare" aria-hidden="true"></div>
+          <div class="badge-top-accent" aria-hidden="true"></div>
+          <div class="badge-slot-row" aria-hidden="true"><div class="badge-slot"></div></div>
+          <div class="badge-header">
+            <div class="badge-name-group">
+              <span class="badge-name-zh">孙浩燃</span>
+              <span class="badge-name-en">SUN HAORAN</span>
+            </div>
+            <span class="badge-meta-pill">WECHAT</span>
+          </div>
+          <div class="badge-body">
+            <div class="badge-qr-frame">
+              <img
+                class="badge-qr-img"
+                src="assets/qr-wechat.png"
+                alt="微信二维码占位图（待替换 assets/qr-wechat.png）"
+                width="600"
+                height="600"
+                draggable="false"
+              >
+            </div>
+            <p class="badge-caption">
+              <span class="lang-zh">扫码加我微信</span>
+              <span class="lang-en">Scan to add WeChat</span>
+            </p>
+            <p class="badge-hint">
+              <span class="lang-zh">点击或甩动翻面 ↻</span>
+              <span class="lang-en">Tap or flick to flip ↻</span>
+            </p>
+          </div>
+          <div class="badge-swatches" aria-hidden="true">
+            <span class="badge-swatch--win"></span>
+            <span class="badge-swatch--meridian"></span>
+            <span class="badge-swatch--echo"></span>
+            <span class="badge-swatch--ecosculpt"></span>
+            <span class="badge-swatch--jingwei"></span>
+          </div>
+        </div>
+
+        <!-- Back: Instagram QR & handle placeholder -->
+        <div class="badge-face badge-face--back">
+          <div class="badge-glare" aria-hidden="true"></div>
+          <div class="badge-top-accent" aria-hidden="true"></div>
+          <div class="badge-slot-row" aria-hidden="true"><div class="badge-slot"></div></div>
+          <div class="badge-header">
+            <div class="badge-name-group">
+              <span class="badge-name-zh">孙浩燃</span>
+              <span class="badge-name-en">SUN HAORAN</span>
+            </div>
+            <span class="badge-meta-pill">INSTAGRAM</span>
+          </div>
+          <div class="badge-body">
+            <div class="badge-qr-frame">
+              <img
+                class="badge-qr-img"
+                src="assets/qr-ins.png"
+                alt="Instagram 二维码占位图（待替换 assets/qr-ins.png）"
+                width="600"
+                height="600"
+                draggable="false"
+              >
+            </div>
+            <p class="badge-handle">@ins_id_tbd</p>
+            <p class="badge-handle-sub">
+              <span class="lang-zh">Instagram 账号名占位 · 待替换</span>
+              <span class="lang-en">Instagram handle placeholder</span>
+            </p>
+            <p class="badge-hint">
+              <span class="lang-zh">点击或甩动翻回正面 ↻</span>
+              <span class="lang-en">Tap or flick for front ↻</span>
+            </p>
+          </div>
+          <div class="badge-swatches" aria-hidden="true">
+            <span class="badge-swatch--win"></span>
+            <span class="badge-swatch--meridian"></span>
+            <span class="badge-swatch--echo"></span>
+            <span class="badge-swatch--ecosculpt"></span>
+            <span class="badge-swatch--jingwei"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="badge-stage-note">
+      <span class="lang-zh">拖动可摆动 · 点击或甩动翻面</span>
+      <span class="lang-en">Drag to swing · Tap or flick to flip</span>
+    </p>
   </div>
 </section>
 </main>
@@ -70,5 +179,6 @@
   </div>
 </footer>
 <script src="js/main.js?v=ix1"></script>
+<script src="js/contact-badge.js?v=badge1"></script>
 </body>
 </html>
