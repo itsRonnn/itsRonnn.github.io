@@ -1,0 +1,90 @@
+/* Type layer: Fraunces (Latin serif), CJK medium weights, mono meta. Loaded after styles.css. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/Fraunces-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2013, U+2018-2019, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/Fraunces-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2013, U+2018-2019, U+20AC, U+2122, U+2212;
+}
+/* 600 face also serves bold requests so headings never get synthetic bold. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/Fraunces-SemiBold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2013, U+2018-2019, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/Fraunces-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2013, U+2018-2019, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Noto Serif CJK SC";
+  src: url("../fonts/NotoSerifCJKsc-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans CJK SC";
+  src: url("../fonts/NotoSansCJKsc-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --serif: "Fraunces", "Noto Serif CJK SC", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, "Noto Sans CJK SC", monospace;
+  --mono-size: 0.8125rem;
+}
+
+/* SUN Haoran */
+.logo small,
+.logo .lang-en {
+  font-family: var(--serif);
+}
+
+/* Dates, indices, counters */
+.cases-deck-index-total,
+.cases-deck-toc-num,
+.folio-count,
+.contact-stage-index,
+.resume-list time {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.resume-list time,
+.folio-count {
+  font-size: var(--mono-size);
+}
+.cases-deck-index-total,
+.cases-deck-toc-num,
+.contact-stage-index {
+  font-size: 0.6875rem;
+}
+
+/* English micro-labels only */
+html[lang="en"] .more-kicker .lang-en,
+html[lang="en"] .case-next-label .lang-en {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
