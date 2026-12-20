@@ -1,18 +1,20 @@
-/* Contact page 3D pendulum ID badge — scoped strictly to contact.html */
+/* Contact page interactive lanyard ID badge — gallery light-gray & serif aesthetic */
 
 .contact-page-section {
-  width: min(980px, calc(100% - 48px));
+  width: min(var(--max), calc(100% - 48px));
   margin-inline: auto;
-  padding: 3.5rem 0 5.5rem;
+  padding: 0 0 5.5rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 3.5rem;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 3rem;
   align-items: start;
 }
 
 .contact-copy {
+  position: relative;
+  z-index: 2;
   max-width: 34rem;
-  padding-top: 0.75rem;
+  padding-top: 3.5rem;
 }
 
 .contact-copy h1 {
@@ -21,154 +23,71 @@
   margin: 0 0 1rem;
 }
 
-/* Stage */
+/* Stage aligned flush with top of main (header bottom edge) and right grid edge */
 .contact-badge-stage {
   position: relative;
-  width: 100%;
-  min-height: 552px;
-  margin-top: -1.5rem;
-  padding-bottom: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  perspective: 1150px;
+  width: 280px;
+  height: 556px;
+  margin: 0;
+  perspective: 1320px;
+  perspective-origin: 50% 48%;
+  overflow: visible;
   user-select: none;
   -webkit-user-select: none;
+  z-index: 5;
 }
 
-/* Top ceiling/bar anchor */
-.badge-anchor {
-  position: relative;
-  z-index: 4;
-  width: 46px;
-  height: 10px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #3a3a3a 0%, #1c1c1c 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 2px 6px rgba(0, 0, 0, 0.2);
-}
-
-html[data-theme="dark"] .badge-anchor {
-  background: linear-gradient(180deg, #4f4f4f 0%, #262626 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 3px 10px rgba(0, 0, 0, 0.65);
-}
-
-.badge-anchor::after {
-  content: "";
+/* Full-stage SVG for flexible lanyard ribbon & metal clasp */
+.badge-lanyard-svg {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: #b5b5b5;
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.55);
-}
-
-/* Pendulum assembly pivots from anchor center */
-.badge-pendulum {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform-origin: 50% 0%;
-  will-change: transform;
-  margin-top: -2px;
-}
-
-/* Black woven lanyard with neon-green pinstripe */
-.badge-lanyard {
-  position: relative;
-  width: 26px;
-  height: 92px;
-  background-color: #161616;
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      transparent 44%,
-      #c8ff00 44%,
-      #c8ff00 56%,
-      transparent 56%,
-      transparent 100%
-    ),
-    repeating-linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.055) 0 2px,
-      rgba(0, 0, 0, 0.16) 2px 4px
-    );
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    inset 3px 0 4px rgba(0, 0, 0, 0.45),
-    inset -3px 0 4px rgba(0, 0, 0, 0.45),
-    0 8px 16px rgba(0, 0, 0, 0.18);
-  z-index: 2;
-}
-
-/* Metal swivel clasp */
-.badge-clasp {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: -3px;
-  margin-bottom: -14px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
+  z-index: 4;
 }
 
-.badge-clasp__loop {
-  width: 30px;
-  height: 11px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #686868 0%, #d4d4d4 30%, #8f8f8f 55%, #e2e2e2 78%, #5e5e5e 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 2px 4px rgba(0, 0, 0, 0.32);
+.lanyard-shadow {
+  fill: rgba(0, 0, 0, 0.06);
+  filter: blur(3px);
 }
 
-.badge-clasp__body {
-  position: relative;
-  width: 18px;
-  height: 24px;
-  margin-top: -1px;
-  border-radius: 3px 3px 6px 6px;
-  background: linear-gradient(125deg, #e0e0e0 0%, #989898 46%, #d0d0d0 74%, #6a6a6a 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 4px 8px rgba(0, 0, 0, 0.28);
+html[data-theme="dark"] .lanyard-shadow {
+  fill: rgba(0, 0, 0, 0.28);
 }
 
-.badge-clasp__body::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 7px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle at 35% 35%, #f4f4f4 0%, #6f6f6f 100%);
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+.lanyard-ribbon {
+  fill: #2d2d2b;
+  stroke: rgba(0, 0, 0, 0.12);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
 }
 
-/* 3D card wrapper */
+html[data-theme="dark"] .lanyard-ribbon {
+  fill: #353431;
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.lanyard-texture {
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+/* 3D Card wrapper positioned in stage coordinates by JS */
 .badge-card-3d {
-  position: relative;
-  width: 272px;
-  height: 428px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 416px;
   transform-style: preserve-3d;
   transform-origin: 50% 0%;
   will-change: transform;
   cursor: grab;
   touch-action: none;
   outline: none;
+  z-index: 3;
 }
 
 .badge-card-3d.is-dragging {
@@ -179,53 +98,61 @@ html[data-theme="dark"] .badge-anchor {
   box-shadow:
     0 0 0 2px var(--bg),
     0 0 0 4px var(--accent),
-    0 24px 48px rgba(0, 0, 0, 0.18);
+    0 10px 22px rgba(0, 0, 0, 0.07);
 }
 
-/* Shared card face */
+/* Shared card face — halved soft gallery shadow */
 .badge-face {
   position: absolute;
   inset: 0;
-  border-radius: 18px;
+  border-radius: 14px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   display: flex;
   flex-direction: column;
+  align-items: center;
   overflow: hidden;
   box-shadow:
-    0 22px 44px rgba(0, 0, 0, 0.14),
-    0 4px 12px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    0 10px 22px rgba(0, 0, 0, 0.065),
+    0 2px 6px rgba(0, 0, 0, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 html[data-theme="dark"] .badge-face {
   box-shadow:
-    0 26px 56px rgba(0, 0, 0, 0.62),
-    0 6px 18px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 12px 26px rgba(0, 0, 0, 0.34),
+    0 3px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Front face: receipt/payment-code inspired layout, actually WeChat QR */
+/* Front face: warm gallery paper white */
 .badge-face--front {
-  background: #fbfbfa;
-  color: #141414;
-  border: 1px solid rgba(17, 17, 17, 0.12);
+  background: #f7f7f5;
+  color: #161615;
+  border: 1px solid rgba(17, 17, 17, 0.09);
 }
 
 html[data-theme="dark"] .badge-face--front {
-  background: #f4f2ec;
-  border-color: rgba(255, 255, 255, 0.22);
+  background: #1a1a19;
+  color: #f2eee8;
+  border-color: rgba(242, 238, 232, 0.13);
 }
 
-/* Back face: dark matte charcoal for Instagram */
+/* Back face: muted warm stone gray (soft tonal step, no harsh pure-black jump) */
 .badge-face--back {
-  background: #161616;
-  color: #f2eee8;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #e7e6e2;
+  color: #1a1a18;
+  border: 1px solid rgba(17, 17, 17, 0.11);
   transform: rotateY(180deg);
 }
 
-/* Subtle specular glare layer driven by pointer/pendulum angle */
+html[data-theme="dark"] .badge-face--back {
+  background: #232220;
+  color: #f2eee8;
+  border-color: rgba(242, 238, 232, 0.15);
+}
+
+/* Subtle paper sheen driven by angle */
 .badge-glare {
   position: absolute;
   inset: 0;
@@ -234,231 +161,184 @@ html[data-theme="dark"] .badge-face--front {
   border-radius: inherit;
   opacity: var(--glare-opacity, 0);
   background: radial-gradient(
-    circle at var(--glare-x, 50%) var(--glare-y, 28%),
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(255, 255, 255, 0.08) 38%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  transition: opacity 0.25s ease;
-}
-
-.badge-face--back .badge-glare {
-  background: radial-gradient(
-    circle at var(--glare-x, 50%) var(--glare-y, 28%),
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(200, 255, 0, 0.04) 40%,
+    circle at var(--glare-x, 50%) var(--glare-y, 26%),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.06) 42%,
     rgba(255, 255, 255, 0) 72%
   );
 }
 
-/* Top receipt-code style green bar on front */
-.badge-top-accent {
-  height: 7px;
-  width: 100%;
-  flex-shrink: 0;
-  background: #6fbf3a;
+html[data-theme="dark"] .badge-glare {
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 26%),
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.02) 42%,
+    rgba(255, 255, 255, 0) 72%
+  );
 }
 
-.badge-face--back .badge-top-accent {
-  background: linear-gradient(90deg, #1f1f1f 0%, #c8ff00 50%, #1f1f1f 100%);
-  height: 4px;
-}
-
-/* Punch slot */
+/* Top punch slot */
 .badge-slot-row {
+  width: 100%;
   display: flex;
   justify-content: center;
-  padding-top: 12px;
+  padding-top: 15px;
   flex-shrink: 0;
 }
 
 .badge-slot {
-  width: 44px;
-  height: 10px;
+  width: 38px;
+  height: 8px;
   border-radius: 999px;
   background: var(--bg);
   box-shadow:
-    inset 0 2px 3px rgba(0, 0, 0, 0.32),
-    0 1px 0 rgba(255, 255, 255, 0.45);
+    inset 0 1.5px 2.5px rgba(0, 0, 0, 0.2),
+    0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
-.badge-face--back .badge-slot {
-  background: #0b0b0b;
+html[data-theme="dark"] .badge-slot {
+  background: #0d0d0c;
   box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.75),
-    0 1px 0 rgba(255, 255, 255, 0.12);
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Card header: 孙浩燃 + SUN HAORAN in Fraunces */
+/* Header: 孙浩燃 + SUN HAORAN in site serif */
 .badge-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 12px 20px 8px;
-  flex-shrink: 0;
-}
-
-.badge-name-group {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  align-items: center;
+  text-align: center;
+  padding: 20px 24px 0;
+  flex-shrink: 0;
 }
 
 .badge-name-zh {
   font-family: var(--serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
 }
 
 .badge-name-en {
   font-family: var(--serif);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  margin-top: 2px;
-  opacity: 0.68;
+  margin-top: 4px;
+  color: var(--ink-2);
 }
 
-.badge-meta-pill {
-  font-family: var(--mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 3px 7px;
-  border-radius: 999px;
-  border: 1px solid rgba(17, 17, 17, 0.15);
-  color: #4d4d4d;
-  margin-top: 2px;
-  flex-shrink: 0;
-}
-
-.badge-face--back .badge-meta-pill {
-  border-color: rgba(242, 238, 232, 0.2);
-  color: #c8ff00;
-}
-
-/* Center QR area */
+/* Optical-center QR block */
 .badge-body {
   flex: 1 1 auto;
+  width: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6px 20px 10px;
-  text-align: center;
+  padding: 14px 24px 8px;
 }
 
 .badge-qr-frame {
-  width: 174px;
-  height: 174px;
-  padding: 7px;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid rgba(17, 17, 17, 0.1);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  width: 184px;
+  height: 184px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(17, 17, 17, 0.07);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .badge-face--back .badge-qr-frame {
-  background: #202020;
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+  background: rgba(244, 243, 240, 0.7);
+  border-color: rgba(17, 17, 17, 0.08);
+}
+
+html[data-theme="dark"] .badge-qr-frame {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(242, 238, 232, 0.1);
 }
 
 .badge-qr-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 9px;
+  border-radius: 6px;
   pointer-events: none;
 }
 
-.badge-caption {
-  margin: 12px 0 0;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1.35;
-}
-
-.badge-handle {
-  margin: 12px 0 0;
-  font-family: var(--mono);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: #f2eee8;
-}
-
-.badge-handle-sub {
-  margin: 2px 0 0;
-  font-size: 0.6875rem;
-  color: #9e9890;
-}
-
-.badge-hint {
-  margin: 6px 0 0;
-  font-size: 0.6875rem;
-  color: #777777;
-  letter-spacing: 0.02em;
-}
-
-.badge-face--back .badge-hint {
-  color: #8b867e;
-}
-
-/* Bottom 5-project swatch bar */
-.badge-swatches {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  height: 10px;
+/* Balanced bottom caption */
+.badge-footer {
   width: 100%;
+  padding: 6px 24px 28px;
+  text-align: center;
   flex-shrink: 0;
 }
 
-.badge-swatch--win { background: #6fbf3a; }
-.badge-swatch--meridian { background: #8a8a8a; }
-.badge-swatch--echo { background: #c4a265; }
-.badge-swatch--ecosculpt { background: #3d7a52; }
-.badge-swatch--jingwei { background: #2f5f8a; }
-
-/* Stage caption under card for keyboard/touch discoverability */
-.badge-stage-note {
-  margin: 0.9rem 0 0;
-  font-size: 0.75rem;
-  color: var(--ink-3);
-  text-align: center;
-  letter-spacing: 0.02em;
+.badge-caption {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  color: var(--ink-2);
 }
 
-/* Static flip fallback for prefers-reduced-motion */
+/* Single restrained hint under the stage */
+.badge-stage-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  text-align: center;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.badge-note-static {
+  display: none !important;
+}
+
+/* Reduced motion: completely static, clean instant flip */
 @media (prefers-reduced-motion: reduce) {
-  .badge-pendulum,
   .badge-card-3d,
   .badge-glare {
     transition: none !important;
     animation: none !important;
   }
 
-  .badge-card-3d.is-flipped {
-    transform: rotateY(180deg) !important;
-  }
-
   .badge-glare {
     display: none;
   }
+
+  .badge-note-motion {
+    display: none !important;
+  }
+
+  html:not([lang="en"]) .badge-note-static.lang-zh {
+    display: inline !important;
+  }
+
+  html[lang="en"] .badge-note-static.lang-en {
+    display: inline !important;
+  }
 }
 
-/* Responsive: tablet & mobile (<= 859px, tested at 390px) */
+/* Responsive: tablet & mobile (<= 859px, checked at 390px) */
 @media (max-width: 859px) {
   .contact-page-section {
     width: min(100% - 32px, 600px);
-    padding: 2.5rem 0 4.5rem;
+    padding: 2.25rem 0 4rem;
     grid-template-columns: 1fr;
     gap: 2.25rem;
   }
@@ -468,40 +348,40 @@ html[data-theme="dark"] .badge-face--front {
   }
 
   .contact-badge-stage {
-    min-height: 490px;
-    margin-top: 0;
-    padding-top: 0.25rem;
-    padding-bottom: 1rem;
-    overflow: hidden;
-  }
-
-  .badge-lanyard {
-    height: 70px;
-    width: 24px;
+    width: 256px;
+    height: 492px;
+    margin-inline: auto;
+    border-top: 1px solid var(--line);
   }
 
   .badge-card-3d {
-    width: 248px;
-    height: 390px;
+    width: 256px;
+    height: 382px;
   }
 
   .badge-header {
-    padding: 10px 16px 6px;
+    padding: 16px 20px 0;
   }
 
   .badge-name-zh {
-    font-size: 1.125rem;
+    font-size: 1.08rem;
+  }
+
+  .badge-body {
+    padding: 10px 20px 6px;
   }
 
   .badge-qr-frame {
-    width: 156px;
-    height: 156px;
-    padding: 6px;
+    width: 166px;
+    height: 166px;
+    padding: 5px;
   }
 
-  .badge-caption,
-  .badge-handle {
-    margin-top: 10px;
-    font-size: 0.8125rem;
+  .badge-footer {
+    padding: 4px 20px 22px;
+  }
+
+  .badge-caption {
+    font-size: 0.8rem;
   }
 }

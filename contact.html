@@ -18,7 +18,7 @@
   <meta name="description" content="联系孙浩燃：haoransun2026@163.com">
   <link rel="stylesheet" href="css/styles.css?v=ix1">
   <link rel="stylesheet" href="css/fonts.css?v=type3">
-  <link rel="stylesheet" href="css/contact-badge.css?v=badge1">
+  <link rel="stylesheet" href="css/contact-badge.css?v=badge2">
   <link rel="icon" href="favicon.ico?v=avatar1" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=avatar1">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=avatar1">
@@ -63,108 +63,101 @@
   </div>
 
   <div class="contact-badge-stage" id="contact-badge-stage">
-    <div class="badge-anchor" aria-hidden="true"></div>
-    <div class="badge-pendulum" id="badge-pendulum">
-      <div class="badge-lanyard" aria-hidden="true"></div>
-      <div class="badge-clasp" aria-hidden="true">
-        <div class="badge-clasp__loop"></div>
-        <div class="badge-clasp__body"></div>
-      </div>
-      <div
-        class="badge-card-3d"
-        id="badge-card-3d"
-        role="button"
-        tabindex="0"
-        aria-pressed="false"
-        aria-label="孙浩燃工牌：点击或甩动翻面切换微信与 Instagram 二维码"
-      >
-        <!-- Front: WeChat QR in receipt-code inspired layout -->
-        <div class="badge-face badge-face--front">
-          <div class="badge-glare" aria-hidden="true"></div>
-          <div class="badge-top-accent" aria-hidden="true"></div>
-          <div class="badge-slot-row" aria-hidden="true"><div class="badge-slot"></div></div>
-          <div class="badge-header">
-            <div class="badge-name-group">
-              <span class="badge-name-zh">孙浩燃</span>
-              <span class="badge-name-en">SUN HAORAN</span>
-            </div>
-            <span class="badge-meta-pill">WECHAT</span>
-          </div>
-          <div class="badge-body">
-            <div class="badge-qr-frame">
-              <img
-                class="badge-qr-img"
-                src="assets/qr-wechat.png"
-                alt="微信二维码占位图（待替换 assets/qr-wechat.png）"
-                width="600"
-                height="600"
-                draggable="false"
-              >
-            </div>
-            <p class="badge-caption">
-              <span class="lang-zh">扫码加我微信</span>
-              <span class="lang-en">Scan to add WeChat</span>
-            </p>
-            <p class="badge-hint">
-              <span class="lang-zh">点击或甩动翻面 ↻</span>
-              <span class="lang-en">Tap or flick to flip ↻</span>
-            </p>
-          </div>
-          <div class="badge-swatches" aria-hidden="true">
-            <span class="badge-swatch--win"></span>
-            <span class="badge-swatch--meridian"></span>
-            <span class="badge-swatch--echo"></span>
-            <span class="badge-swatch--ecosculpt"></span>
-            <span class="badge-swatch--jingwei"></span>
+    <svg class="badge-lanyard-svg" id="badge-lanyard-svg" aria-hidden="true">
+      <defs>
+        <pattern id="lanyard-weave" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,0.09)" stroke-width="1.5" />
+          <line x1="3" y1="0" x2="3" y2="6" stroke="rgba(0,0,0,0.16)" stroke-width="1.5" />
+        </pattern>
+        <linearGradient id="clasp-metal" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8b8a86" />
+          <stop offset="32%" stop-color="#d8d7d3" />
+          <stop offset="60%" stop-color="#a2a19c" />
+          <stop offset="84%" stop-color="#e3e2de" />
+          <stop offset="100%" stop-color="#7c7b77" />
+        </linearGradient>
+      </defs>
+      <path class="lanyard-shadow" id="lanyard-shadow" d="" />
+      <path class="lanyard-ribbon" id="lanyard-ribbon" d="" />
+      <path class="lanyard-texture" id="lanyard-texture" d="" fill="url(#lanyard-weave)" />
+      <g class="lanyard-clasp" id="lanyard-clasp">
+        <rect x="-13" y="-6" width="26" height="7" rx="3" fill="url(#clasp-metal)" stroke="rgba(0,0,0,0.18)" stroke-width="0.7" />
+        <path d="M-6 1 L6 1 L5 13 C5 15.5 2.8 17 0 17 C-2.8 17 -5 15.5 -5 13 Z" fill="url(#clasp-metal)" stroke="rgba(0,0,0,0.18)" stroke-width="0.7" />
+        <circle cx="0" cy="8.5" r="2.1" fill="#6f6e6a" opacity="0.75" />
+        <path d="M0 15.5 L0 26" stroke="#9b9a95" stroke-width="2.4" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <div
+      class="badge-card-3d"
+      id="badge-card-3d"
+      role="button"
+      tabindex="0"
+      aria-pressed="false"
+      aria-label="孙浩燃工牌：拖动可摆动，点击翻面切换微信与 Instagram 二维码"
+    >
+      <!-- Front face: WeChat QR (replace assets/qr-wechat.png with your real WeChat QR image) -->
+      <div class="badge-face badge-face--front">
+        <div class="badge-glare" aria-hidden="true"></div>
+        <div class="badge-slot-row" aria-hidden="true"><div class="badge-slot"></div></div>
+        <div class="badge-header">
+          <span class="badge-name-zh">孙浩燃</span>
+          <span class="badge-name-en">SUN HAORAN</span>
+        </div>
+        <div class="badge-body">
+          <div class="badge-qr-frame">
+            <img
+              class="badge-qr-img"
+              src="assets/qr-wechat.png?v=badge2"
+              alt="微信二维码"
+              width="600"
+              height="600"
+              draggable="false"
+            >
           </div>
         </div>
+        <div class="badge-footer">
+          <p class="badge-caption">
+            <span class="lang-zh">扫码加我微信</span>
+            <span class="lang-en">Scan to add WeChat</span>
+          </p>
+        </div>
+      </div>
 
-        <!-- Back: Instagram QR & handle placeholder -->
-        <div class="badge-face badge-face--back">
-          <div class="badge-glare" aria-hidden="true"></div>
-          <div class="badge-top-accent" aria-hidden="true"></div>
-          <div class="badge-slot-row" aria-hidden="true"><div class="badge-slot"></div></div>
-          <div class="badge-header">
-            <div class="badge-name-group">
-              <span class="badge-name-zh">孙浩燃</span>
-              <span class="badge-name-en">SUN HAORAN</span>
-            </div>
-            <span class="badge-meta-pill">INSTAGRAM</span>
+      <!-- Back face: Instagram QR (replace assets/qr-ins.png with your real Instagram QR image) -->
+      <div class="badge-face badge-face--back">
+        <div class="badge-glare" aria-hidden="true"></div>
+        <div class="badge-slot-row" aria-hidden="true"><div class="badge-slot"></div></div>
+        <div class="badge-header">
+          <span class="badge-name-zh">孙浩燃</span>
+          <span class="badge-name-en">SUN HAORAN</span>
+        </div>
+        <div class="badge-body">
+          <div class="badge-qr-frame">
+            <img
+              class="badge-qr-img"
+              src="assets/qr-ins.png?v=badge2"
+              alt="Instagram 二维码"
+              width="600"
+              height="600"
+              draggable="false"
+            >
           </div>
-          <div class="badge-body">
-            <div class="badge-qr-frame">
-              <img
-                class="badge-qr-img"
-                src="assets/qr-ins.png"
-                alt="Instagram 二维码占位图（待替换 assets/qr-ins.png）"
-                width="600"
-                height="600"
-                draggable="false"
-              >
-            </div>
-            <p class="badge-handle">@ins_id_tbd</p>
-            <p class="badge-handle-sub">
-              <span class="lang-zh">Instagram 账号名占位 · 待替换</span>
-              <span class="lang-en">Instagram handle placeholder</span>
-            </p>
-            <p class="badge-hint">
-              <span class="lang-zh">点击或甩动翻回正面 ↻</span>
-              <span class="lang-en">Tap or flick for front ↻</span>
-            </p>
-          </div>
-          <div class="badge-swatches" aria-hidden="true">
-            <span class="badge-swatch--win"></span>
-            <span class="badge-swatch--meridian"></span>
-            <span class="badge-swatch--echo"></span>
-            <span class="badge-swatch--ecosculpt"></span>
-            <span class="badge-swatch--jingwei"></span>
-          </div>
+        </div>
+        <div class="badge-footer">
+          <p class="badge-caption">
+            <span class="lang-zh">Instagram</span>
+            <span class="lang-en">Instagram</span>
+          </p>
         </div>
       </div>
     </div>
-    <p class="badge-stage-note">
-      <span class="lang-zh">拖动可摆动 · 点击或甩动翻面</span>
-      <span class="lang-en">Drag to swing · Tap or flick to flip</span>
+
+    <p class="badge-stage-note" id="badge-stage-note">
+      <span class="lang-zh badge-note-motion">拖动摆动 · 点击翻面</span>
+      <span class="lang-en badge-note-motion">Drag to swing · Click to flip</span>
+      <span class="lang-zh badge-note-static">点击翻面</span>
+      <span class="lang-en badge-note-static">Click to flip</span>
     </p>
   </div>
 </section>
@@ -179,6 +172,6 @@
   </div>
 </footer>
 <script src="js/main.js?v=ix1"></script>
-<script src="js/contact-badge.js?v=badge1"></script>
+<script src="js/contact-badge.js?v=badge2"></script>
 </body>
 </html>
