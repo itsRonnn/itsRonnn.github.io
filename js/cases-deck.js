@@ -274,17 +274,17 @@
   }
 
   function sizeMobile(w, h) {
-    // Phone: 92vw cover at ~16:10, grouped with dots + caption and centered by CSS.
+    // Phone: native 2000×707 aspect ratio so full wide cover is never cropped.
     const main = root.querySelector("[data-cases-main]");
     const caption = root.querySelector("[data-cases-caption]");
-    const captionH = caption ? caption.offsetHeight : 150;
-    const reserve = captionH + 12 + 24 + 20 + 24;
-    let cw = w * 0.92;
-    let ch = cw * 10 / 16;
+    const captionH = caption ? caption.offsetHeight : 140;
+    const reserve = captionH + 140;
+    let cw = Math.min(w * 0.94, w - 24);
+    let ch = cw * COVER_H / COVER_W;
     const maxCh = (h - reserve) / 1.55;
-    if (ch > maxCh) {
-      ch = Math.max(120, maxCh);
-      cw = ch * 16 / 10;
+    if (maxCh > 0 && ch > maxCh) {
+      ch = Math.max(96, maxCh);
+      cw = ch * COVER_W / COVER_H;
     }
     state.cw = cw;
     state.ch = ch;

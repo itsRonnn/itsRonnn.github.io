@@ -4018,21 +4018,33 @@ html[data-theme="dark"] .more-card:focus-visible .more-spill {
     margin-right: -0.5rem;
   }
 
-  /* Home deck: dots + cover + caption as one centered group */
+  /* Home deck: index/toc + dots + native 2000:707 cover + caption as one compact centered group */
   html:has(.cases-deck) .cases-deck {
     height: calc(100svh - 56px - env(safe-area-inset-top, 0px));
-    min-height: 520px;
+    min-height: 480px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: center;
+    row-gap: 0.45rem;
+    padding: 0.75rem 0 1.25rem;
+    box-sizing: border-box;
   }
   .cases-deck-index {
-    top: 0.9rem;
-    left: 1rem;
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    padding-left: 12px;
   }
-  .cases-deck-index-num { font-size: 2.6rem; }
+  .cases-deck-index-num { font-size: 2.5rem; }
   .cases-deck-toc {
-    top: 0.55rem;
-    left: auto;
-    right: 0.5rem;
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
     width: auto;
+    padding-right: 4px;
     transform: none;
   }
   .cases-deck-toc-label,
@@ -4057,20 +4069,29 @@ html[data-theme="dark"] .more-card:focus-visible .more-spill {
     text-decoration-thickness: 1.5px;
   }
   .cases-deck-core {
-    justify-content: center;
-    padding: 64px 0 20px;
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    padding: 0;
   }
   .cases-deck-main { margin-top: 0 !important; }
+  .cases-deck-progress {
+    margin-bottom: calc(var(--cs-ch, 8rem) * 0.48 - 10px);
+  }
   .cases-deck-stage {
     touch-action: none;
     margin-bottom: 0;
   }
   .cases-deck-caption-slot {
     flex: 0 0 auto;
-    margin-top: 20px;
+    margin-top: 16px;
+  }
+  .cases-card {
+    --cs-radius: 10px;
   }
   .cases-card-in img {
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
   }
   .cases-deck-dots { gap: 0; }
@@ -4087,8 +4108,16 @@ html[data-theme="dark"] .more-card:focus-visible .more-spill {
     transform: none;
     box-shadow: none;
   }
-  .cases-deck-caption { width: calc(100% - 32px); }
-  .cases-deck-brief { min-height: 0; }
+  .cases-deck-caption {
+    width: min(calc(100% - 24px), 23rem);
+  }
+  .cases-deck-brief {
+    max-width: none;
+    min-height: 0;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
 
   /* About / Contact body */
   .about-grid { padding-top: 1.5rem; }
