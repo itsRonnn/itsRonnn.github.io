@@ -1,0 +1,110 @@
+/* Contact page typewriter effect for .contact-intent
+ * Preserves serif typography (Fraunces + Noto Serif CJK SC),
+ * reserves exact multi-line layout height/width via ghost spacer (zero CLS),
+ * and degrades cleanly under prefers-reduced-motion.
+ */
+
+.contact-intent {
+  font-family: var(--serif);
+  padding-right: 4px;
+}
+
+/* Only the active language span becomes a relative positioning context;
+   inactive language remains hidden by styles.css display: none !important. */
+html:not([lang="en"]) .contact-intent .lang-zh.tw-ready,
+html[lang="en"] .contact-intent .lang-en.tw-ready {
+  display: block;
+  position: relative;
+}
+
+/* Full invisible copy reserves exact width and wrapped line height across all viewports */
+.contact-intent .tw-ghost {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Live typed layer overlaid flush with ghost copy */
+.contact-intent .tw-live {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* Visually hidden full text for screen readers */
+.contact-intent .tw-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Zero-width inline caret so it never triggers an unexpected line wrap */
+.contact-intent .tw-caret {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 1em;
+  vertical-align: -0.12em;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.contact-intent .tw-caret::after {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  top: 0;
+  width: 1.5px;
+  height: 1.05em;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+html[data-theme="dark"] .contact-intent .tw-caret::after {
+  background: var(--accent);
+}
+
+/* Steady caret while actively striking characters */
+.contact-intent .tw-caret.is-typing::after {
+  opacity: 1;
+  animation: none;
+}
+
+/* Mechanical stepped blink while waiting or finishing */
+.contact-intent .tw-caret.is-blinking::after {
+  animation: tw-caret-blink 0.85s steps(1, end) infinite;
+}
+
+/* Smooth fade-out after finishing 3 blinks */
+.contact-intent .tw-caret.is-fading {
+  opacity: 0;
+}
+
+.contact-intent .tw-caret.is-done {
+  display: none;
+}
+
+@keyframes tw-caret-blink {
+  0%, 49.9% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-intent .tw-caret {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
